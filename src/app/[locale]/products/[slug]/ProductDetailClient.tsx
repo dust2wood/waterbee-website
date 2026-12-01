@@ -9,7 +9,9 @@ import type { Product } from '@/lib/products'
 import ProductSpecTable from '@/components/products/ProductSpecTable'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import ProductDrawings from '@/components/products/ProductDrawings'
+import ProductDocuments from '@/components/products/ProductDocuments'
 import { getProductDrawing } from '@/lib/productDrawings'
+import { getProductDocuments } from '@/lib/productDocuments'
 
 const imageSizing: Record<string, string> = {
   wbsc10: 'h-[330px] w-[76%] sm:h-[440px]',
@@ -44,6 +46,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const description = isKo ? product.description : product.descriptionEn
   const features = isKo ? product.features : product.featuresEn
   const drawing = getProductDrawing(product.slug)
+  const { manuals, communication } = getProductDocuments(product.slug)
+  const hasDocuments = manuals.length > 0 || communication.length > 0
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
@@ -167,7 +171,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           <a href="#overview" className="py-4 text-[#596361] hover:text-[#8c7200]">{t('overview')}</a>
           <a href="#specifications" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '주요 사양' : <><span className="sm:hidden">Specs</span><span className="hidden sm:inline">Specifications</span></>}</a>
           {drawing && <a href="#drawings" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '외형 치수' : 'Dimensions'}</a>}
-          {drawing && <a href="#downloads" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '다운로드' : <><span className="sm:hidden">Files</span><span className="hidden sm:inline">Downloads</span></>}</a>}
+          {(drawing || hasDocuments) && <a href={hasDocuments ? '#product-documents' : '#downloads'} className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '다운로드' : <><span className="sm:hidden">Files</span><span className="hidden sm:inline">Downloads</span></>}</a>}
         </div>
       </nav>
 
@@ -211,9 +215,15 @@ export default function ProductDetailClient({ product }: { product: Product }) {
       <section id="specifications" className="scroll-mt-36 bg-[#f3f5f3] py-8 lg:scroll-mt-40 lg:py-12">
         <div className="container-custom">
           <ProductSpecTable specs={product.specs} />
+          {product.slug === 'wbfc10' && (
+            <p className="mt-4 max-w-4xl break-keep text-xs leading-5 text-[#596361]">
+              {isKo ? '시험값 출처: 한국환경공단 형식승인용 성능시험성적서 제2024W-16-1호 (2024.03.14).' : 'Test results: Korea Environment Corporation type-approval performance test report No. 2024W-16-1 (14 March 2024).'}
+            </p>
+          )}
         </div>
       </section>
 
+      {hasDocuments && <ProductDocuments isKo={isKo} slug={product.slug} />}
       {drawing && <ProductDrawings drawing={drawing} isKo={isKo} />}
       {product.slug === 'wbph10' && !drawing && (
         <section id="drawings" className="scroll-mt-36 border-b border-[#d7dcda] py-12 lg:scroll-mt-40">

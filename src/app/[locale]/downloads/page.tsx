@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import JsonLd from '@/components/seo/JsonLd'
 import Breadcrumb from '@/components/ui/Breadcrumb'
+import ProductDocuments from '@/components/products/ProductDocuments'
 import { createPageMetadata } from '@/lib/seo'
 import { breadcrumbJsonLd } from '@/lib/structuredData'
 import DownloadsClient from './DownloadsClient'
@@ -10,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   return createPageMetadata({
     locale, path: '/downloads',
-    title: locale === 'ko' ? '자료실 | CAD·외형도' : 'Downloads | CAD & Dimensions',
-    description: locale === 'ko' ? '워터비 수질계측기 외형 치수와 설치홀 도면. 스마트 컨트롤러, 탁도계, 잔류염소계, pH계, 전기전도도계의 PDF·DWG·DXF 자료.' : 'Waterbee instrument outline dimensions and mounting drawings. PDF, DWG and DXF files for the smart controller, turbidity, residual chlorine, pH and conductivity instruments.',
+    title: locale === 'ko' ? '자료실 | 매뉴얼·통신·CAD' : 'Downloads | Manuals, Modbus & CAD',
+    description: locale === 'ko' ? '워터비 탁도계·잔류염소계 사용자 설명서, WBSC10 Modbus RTU 통신 안내서, 수질계측기 외형도 및 CAD 자료.' : 'Waterbee turbidity and residual chlorine user manuals, WBSC10 Modbus RTU protocol guide, instrument outline drawings and CAD files.',
   })
 }
 
@@ -27,9 +28,10 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
         <div className="container-custom">
           <p className="text-xs font-bold text-[#8c7200]">WATERBEE / DOWNLOADS</p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{isKo ? '자료실' : 'Downloads'}</h1>
-          <p className="mt-4 text-base leading-7 text-[#596361]">{isKo ? '수질계측기 외형 치수와 설치용 CAD 도면' : 'Outline dimensions and installation CAD for water quality instruments'}</p>
+          <p className="mt-4 break-keep text-base leading-7 text-[#596361]">{isKo ? '수질계측기 사용자 설명서 · 통신 자료 · 외형도 및 CAD' : 'Water quality instrument manuals, communication guides and CAD drawings'}</p>
         </div>
       </section>
+      <ProductDocuments isKo={isKo} />
       <DownloadsClient isKo={isKo} />
     </div>
   )

@@ -14,7 +14,8 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
     && `${item.model} ${item.name} ${item.nameEn}`.toLocaleLowerCase().includes(search))
 
   return (
-    <div className="container-custom py-9 lg:py-12">
+    <section aria-labelledby="drawing-downloads-title" className="container-custom py-9 lg:py-12">
+      <h2 id="drawing-downloads-title" className="mb-5 text-2xl font-bold">{isKo ? '외형도 · CAD' : 'Outline drawings & CAD'}</h2>
       <div className="grid gap-4 border-b border-[#aeb6b3] pb-6 sm:grid-cols-[minmax(0,1fr)_240px]">
         <div>
           <label htmlFor="drawing-search" className="mb-2 block text-sm font-semibold">{isKo ? '모델·제품명' : 'Model or product name'}</label>
@@ -47,7 +48,7 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
             </Link>
             <div className="min-w-0">
               <Link href={`/products/${item.slug}#drawings`} className="inline-flex items-center gap-3 text-xl font-bold text-[#202725] hover:text-[#8c7200]">{item.model}<ArrowUpRight className="h-4 w-4" /></Link>
-              <h2 className="mt-1 text-sm font-semibold text-[#596361]">{isKo ? item.name : item.nameEn}</h2>
+              <h3 className="mt-1 text-sm font-semibold text-[#596361]">{isKo ? item.name : item.nameEn}</h3>
               <p className="mt-3 text-sm leading-6 text-[#68716f]">{item.metrics.slice(0, 2).map((metric) => `${isKo ? metric.label : metric.labelEn} ${metric.value}`).join(' · ')}</p>
               {item.slug === 'wbsc10' && <p className="mt-1 text-xs leading-5 text-[#68716f]">{isKo ? '190 × 180 mm 본체형 · 깊이와 등각도는 REF' : '190 × 180 mm enclosure · depth and isometric view are REF'}</p>}
               {item.slug === 'wbph10' && <p className="mt-1 text-xs leading-5 text-[#68716f]">{isKo ? '110 mm 구간은 참고치수(REF)' : '110 mm body segment: reference dimension (REF)'}</p>}
@@ -68,6 +69,6 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
         <p>{isKo ? '도면 기입 치수 기준 · 설치·제작 전 납품 형상과 배관 구성 확인 · REF: 참고치수' : 'Written drawing dimensions · Supplied configuration check before installation or fabrication · REF: reference dimension'}</p>
         <div><p className="font-semibold text-[#202725]">{isKo ? '맞춤 구성 도면' : 'Configuration-specific drawings'}</p><Link href="/contact" className="inline-flex min-h-11 items-center gap-2 text-[#202725]">{isKo ? '도면 문의' : 'Request a drawing'}<ArrowUpRight className="h-4 w-4" /></Link></div>
       </div>
-    </div>
+    </section>
   )
 }

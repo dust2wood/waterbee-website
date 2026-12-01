@@ -205,6 +205,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <BadgeCheck className="mt-1 h-4 w-4 shrink-0 text-[#8c7200]" />
             <p className="break-keep">{copy.certifications.note}</p>
           </div>
+          <div id="procurement-history" className="mt-10 scroll-mt-24 border-t border-[#9fa8a5] pt-6">
+            <h3 className="text-lg font-semibold text-[#202725]">{copy.procurementHistory.heading}</h3>
+            <div className="mt-3 grid gap-3 border-b border-[#d7dcda] pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+              <div>
+                <p className="break-keep text-sm font-semibold text-[#202725]">{copy.procurementHistory.title}</p>
+                <p className="mt-1 break-keep text-xs leading-5 text-[#596361]">{copy.procurementHistory.models}</p>
+                <p className="mt-1 text-xs leading-5 text-[#596361]">{copy.procurementHistory.numbers}</p>
+              </div>
+              <p className="text-xs leading-5 text-[#596361] sm:text-right">{copy.procurementHistory.date} <span className="font-semibold">· {copy.procurementHistory.status}</span></p>
+            </div>
+          </div>
         </div>
       </section>
 
