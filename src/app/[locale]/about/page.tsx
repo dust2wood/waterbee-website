@@ -219,12 +219,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="site-band">
-        <div className="container-custom grid gap-4 lg:grid-cols-[0.75fr_1.25fr] lg:gap-10">
+      <section id="company-info" aria-labelledby="company-info-title" className="scroll-mt-24 border-b border-[#dce1de] bg-white py-4 sm:py-5 lg:py-6">
+        <div className="container-custom grid gap-3 lg:grid-cols-[0.75fr_1.25fr] lg:gap-10">
           <div>
             <div className="page-kicker">Company Info</div>
-            <h2 className="mt-4 break-keep text-2xl font-bold tracking-normal text-[#151a19] lg:text-3xl">{isKo ? '회사 기본정보' : 'Company information'}</h2>
-            <div className="mt-4 flex flex-wrap items-start gap-4">
+            <h2 id="company-info-title" className="break-keep text-2xl font-bold tracking-normal text-[#151a19] lg:text-3xl">{isKo ? '회사 기본정보' : 'Company information'}</h2>
+            <div className="mt-2.5 flex flex-wrap items-start gap-x-4 gap-y-2">
               <Link href="/news" className="inline-flex items-center gap-2 border-b border-[#151a19] pb-1 text-sm font-semibold text-[#151a19]">
                 {copy.links.news}
                 <ArrowRight className="h-4 w-4" />
@@ -238,7 +238,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <dl className="min-w-0 border-t border-[#9fa8a5] text-sm">
             {companyInfo.map(([label, value]) => (
-              <div key={label} className="grid gap-2 border-b border-[#d2d7d4] py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
+              <div key={label} className="grid gap-y-0.5 border-b border-[#d2d7d4] py-2.5 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-x-5">
                 <dt className="text-[#7a8380]">{label}</dt>
                 <dd className="break-keep font-semibold leading-6 text-[#202725]">{value}</dd>
               </div>
