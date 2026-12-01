@@ -77,8 +77,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
-      <header className="border-b border-[#d7dcda] bg-[#f3f5f3]">
-        <div className="container-custom max-w-6xl py-14 lg:py-16">
+      <header className="page-intro">
+        <div className="container-custom max-w-6xl">
           <div className="text-xs font-bold uppercase text-[#8c7200]">Legal</div>
           <h1 className="mt-4 text-3xl font-bold leading-tight text-[#151a19] sm:text-4xl">
             {isKo ? '이용약관' : 'Terms of Service'}

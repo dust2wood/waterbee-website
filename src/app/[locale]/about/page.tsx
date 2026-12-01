@@ -51,64 +51,64 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       />
       <JsonLd data={aboutPageJsonLd(locale)} />
 
-      <section className="border-b border-[#d7dcda] bg-[#f1f3f1] py-10 lg:py-14">
-        <div className="container-custom grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-12">
+      <section className="page-intro">
+        <div className="container-custom grid gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-10">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c7200]">{copy.hero.eyebrow}</div>
-            <h1 className="mt-4 max-w-3xl break-keep text-3xl font-bold leading-tight tracking-normal text-[#151a19] lg:text-4xl">{copy.hero.title}</h1>
-            <p className="mt-6 max-w-3xl break-keep text-base leading-8 text-[#596361] lg:text-lg">{copy.hero.intro}</p>
+            <div className="page-kicker">{copy.hero.eyebrow}</div>
+            <h1 className="page-title max-w-3xl">{copy.hero.title}</h1>
+            <p className="tech-intro">{copy.hero.intro}</p>
           </div>
 
           <dl className="grid grid-cols-3 border-y border-[#9fa8a5]">
             {copy.hero.metrics.map(([value, label]) => (
-              <div key={label} className="min-w-0 border-r border-[#cbd1ce] px-1 py-5 text-center last:border-r-0 sm:px-5">
-                <dt className="min-h-10 break-keep text-[11px] leading-5 text-[#7a8380] sm:min-h-0">{label}</dt>
-                <dd className="mt-2 whitespace-nowrap text-xs font-bold text-[#202725] sm:text-base lg:text-xl">{value}</dd>
+              <div key={label} className="flex min-w-0 flex-col justify-between border-r border-[#dce1de] px-1 py-3 text-center last:border-r-0 sm:px-5">
+                <dt className="break-keep text-xs leading-5 text-[#505b57]">{label}</dt>
+                <dd className="mt-1 text-xs font-bold tabular-nums text-[#202725] sm:text-base lg:text-xl">{value}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="py-10 lg:py-16">
-        <div className="container-custom grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
+      <section className="site-band">
+        <div className="container-custom grid gap-4 lg:grid-cols-[0.75fr_1.25fr] lg:gap-10">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c7200]">{copy.identity.eyebrow}</div>
-            <h2 className="mt-4 max-w-lg break-keep text-2xl font-bold leading-[1.3] tracking-normal text-[#151a19] lg:text-3xl">{copy.identity.title}</h2>
-            <p className="mt-6 max-w-lg break-keep text-sm leading-7 text-[#68716f]">{copy.identity.intro}</p>
+            <div className="page-kicker">{copy.identity.eyebrow}</div>
+            <h2 className="max-w-lg break-keep text-2xl font-bold leading-tight lg:text-3xl">{copy.identity.title}</h2>
+            <p className="tech-intro">{copy.identity.intro}</p>
           </div>
 
           <div className="border-t border-[#9fa8a5]">
-            <div className="grid gap-5 border-b border-[#d2d7d4] py-7 sm:grid-cols-[120px_1fr]">
+            <div className="grid items-baseline gap-2 border-b border-[#dce1de] py-3.5 sm:grid-cols-[100px_1fr]">
               <div className="text-xs font-bold uppercase text-[#8c7200]">{copy.identity.missionLabel}</div>
-              <div className="break-keep text-xl font-semibold leading-8 text-[#202725]">{copy.identity.mission}</div>
+              <div className="break-keep text-base font-semibold leading-6 text-[#202725]">{copy.identity.mission}</div>
             </div>
-            <div className="grid gap-5 border-b border-[#d2d7d4] py-7 sm:grid-cols-[120px_1fr]">
+            <div className="grid items-baseline gap-2 border-b border-[#dce1de] py-3.5 sm:grid-cols-[100px_1fr]">
               <div className="text-xs font-bold uppercase text-[#8c7200]">{copy.identity.visionLabel}</div>
-              <div className="break-keep text-xl font-semibold leading-8 text-[#202725]">{copy.identity.vision}</div>
+              <div className="break-keep text-base font-semibold leading-6 text-[#202725]">{copy.identity.vision}</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="history" className="scroll-mt-24 bg-[#f5f6f4] py-10 lg:py-16">
+      <section id="history" className="site-band scroll-mt-24">
         <div className="container-custom">
-          <div className="grid gap-8 border-b border-[#9fa8a5] pb-10 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="grid gap-3 border-b border-[#c6ceca] pb-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-8">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8c7200]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#695a1b]">
                 <Building2 className="h-4 w-4" />
                 {copy.history.eyebrow}
               </div>
-              <h2 className="mt-4 break-keep text-2xl font-bold tracking-normal text-[#151a19] lg:text-3xl">{copy.history.title}</h2>
+              <h2 className="mt-2 break-keep text-2xl font-bold text-[#151a19] lg:text-3xl">{copy.history.title}</h2>
             </div>
-            <p className="max-w-2xl break-keep text-sm leading-7 text-[#68716f] lg:pt-6">{copy.history.intro}</p>
+            <p className="max-w-2xl break-keep text-sm leading-6 text-[#505b57]">{copy.history.intro}</p>
           </div>
 
           <div>
             {copy.history.items.map(([year, events]) => (
-              <div key={year} className="grid border-b border-[#cfd5d2] py-7 md:grid-cols-[180px_1fr]">
+              <div key={year} className="grid gap-2 border-b border-[#dce1de] py-4 md:grid-cols-[145px_1fr]">
                 <div className="text-2xl font-bold text-[#202725]">{year}</div>
-                <ul className="mt-4 space-y-2 text-sm leading-7 text-[#596361] md:mt-0">
+                <ul className="space-y-1.5 text-sm leading-6 text-[#505b57]">
                   {events.map((event) => (
                     <li key={event} className="flex gap-3">
                       <span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-[#8c7200]" />
@@ -122,53 +122,53 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section id="patents" className="scroll-mt-24 bg-[#151a19] py-10 text-white lg:py-16">
+      <section id="patents" className="site-band scroll-mt-24">
         <div className="container-custom">
-          <div className="grid gap-8 border-b border-white/20 pb-12 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="grid gap-3 border-b border-[#c6ceca] pb-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-8">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#f5c400]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#695a1b]">
                 <FileCheck2 className="h-4 w-4" />
                 {copy.patents.eyebrow}
               </div>
-              <h2 className="mt-4 max-w-lg break-keep text-2xl font-bold leading-[1.25] tracking-normal lg:text-3xl">{copy.patents.title}</h2>
+              <h2 className="mt-2 max-w-lg break-keep text-2xl font-bold leading-tight lg:text-3xl">{copy.patents.title}</h2>
             </div>
-            <p className="max-w-2xl break-keep text-sm leading-7 text-[#b7c0bd] lg:pt-7 lg:text-base">{copy.patents.intro}</p>
+            <p className="max-w-2xl break-keep text-sm leading-6 text-[#505b57]">{copy.patents.intro}</p>
           </div>
 
-          <div className="pt-12">
-            <h3 className="text-sm font-semibold text-white">{copy.patents.registeredLabel}</h3>
-            <div className="mt-5 border-t border-white/25">
+          <div className="pt-4">
+            <h3 className="text-sm font-semibold">{copy.patents.registeredLabel}</h3>
+            <div className="mt-2 border-t border-[#dce1de]">
               {copy.patents.registered.map((patent) => (
-                <article key={patent.number} className="grid gap-3 border-b border-white/15 py-5 md:grid-cols-[150px_1fr_150px] md:gap-6">
-                  <div className="text-sm font-semibold text-[#f5c400]">{patent.number}</div>
+                <article key={patent.number} className="grid gap-1.5 border-b border-[#dce1de] py-3 md:grid-cols-[150px_1fr_150px] md:gap-6">
+                  <div className="text-sm font-semibold text-[#695a1b]">{patent.number}</div>
                   <div>
-                    <h4 className="break-keep text-sm font-semibold leading-6 text-white sm:text-base">{patent.title}</h4>
-                    <p className="mt-1 break-keep text-xs leading-5 text-[#929d9a]">{patent.ownership}</p>
+                    <h4 className="break-keep text-sm font-semibold leading-6 sm:text-base">{patent.title}</h4>
+                    <p className="mt-1 break-keep text-xs leading-5 text-[#505b57]">{patent.ownership}</p>
                     <a
                       href={getPatentRecordUrl(patent.number, locale)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f5c400] hover:text-white"
+                      className="mt-1 inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-[#695a1b] hover:underline"
                     >
                       {isKo ? '공개 특허 원문' : 'Public patent record'}
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
-                  <time className="text-xs text-[#aeb8b5] md:text-right" dateTime={patent.date.replaceAll('.', '-')}>{patent.date}</time>
+                  <time className="text-xs text-[#505b57] md:text-right" dateTime={patent.date.replaceAll('.', '-')}>{patent.date}</time>
                 </article>
               ))}
             </div>
 
-            <div className="mt-12 border border-[#f5c400]/40 bg-[#f5c400]/5 p-6 lg:p-8">
-              <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#f5c400]">{copy.patents.pendingLabel}</div>
+            <div className="mt-4 border-l-2 border-gold-500 bg-[#fbf8ec] p-3.5 sm:p-4">
+              <div className="text-xs font-bold uppercase text-[#695a1b]">{copy.patents.pendingLabel}</div>
               {copy.patents.pending.map((patent) => (
-                <article key={patent.number} className="mt-5 grid gap-3 md:grid-cols-[150px_1fr_150px] md:gap-6">
-                  <div className="text-sm font-semibold text-[#f5c400]">{patent.number}</div>
+                <article key={patent.number} className="mt-2 grid gap-1.5 md:grid-cols-[150px_1fr_150px] md:gap-6">
+                  <div className="text-sm font-semibold text-[#695a1b]">{patent.number}</div>
                   <div>
-                    <h4 className="break-keep text-sm font-semibold leading-6 text-white sm:text-base">{patent.title}</h4>
-                    <p className="mt-1 text-xs leading-5 text-[#929d9a]">{patent.ownership}</p>
+                    <h4 className="break-keep text-sm font-semibold leading-6 sm:text-base">{patent.title}</h4>
+                    <p className="mt-1 text-xs leading-5 text-[#505b57]">{patent.ownership}</p>
                   </div>
-                  <div className="text-xs text-[#aeb8b5] md:text-right">{patent.date}</div>
+                  <div className="text-xs text-[#505b57] md:text-right">{patent.date}</div>
                 </article>
               ))}
             </div>
@@ -176,27 +176,27 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section id="certifications" className="scroll-mt-24 bg-white py-10 lg:py-16">
+      <section id="certifications" className="site-band scroll-mt-24">
         <div className="container-custom">
-          <div className="grid gap-8 border-b border-[#9fa8a5] pb-10 lg:grid-cols-[0.75fr_1.25fr]">
+          <div className="grid gap-3 border-b border-[#c6ceca] pb-5 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-8">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#8c7200]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#695a1b]">
                 <BadgeCheck className="h-4 w-4" />
                 {copy.certifications.eyebrow}
               </div>
-              <h2 className="mt-4 max-w-lg break-keep text-2xl font-bold leading-[1.25] tracking-normal text-[#151a19] lg:text-3xl">{copy.certifications.title}</h2>
+              <h2 className="mt-2 max-w-lg break-keep text-2xl font-bold leading-tight text-[#151a19] lg:text-3xl">{copy.certifications.title}</h2>
             </div>
-            <p className="max-w-2xl break-keep text-sm leading-7 text-[#68716f] lg:pt-6 lg:text-base">{copy.certifications.intro}</p>
+            <p className="max-w-2xl break-keep text-sm leading-6 text-[#505b57]">{copy.certifications.intro}</p>
           </div>
 
-          <div className="grid gap-px bg-[#d2d7d4] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-5 sm:grid-cols-2 lg:grid-cols-3">
             {copy.certifications.items.map((item) => (
-              <article key={item.number} className="min-h-[255px] bg-white p-6 lg:p-7">
-                <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#8c7200]">{item.category}</div>
-                <h3 className="mt-5 break-keep text-lg font-semibold leading-7 text-[#202725]">{item.title}</h3>
-                <div className="mt-6 break-all text-sm font-semibold leading-6 text-[#303735]">{item.number}</div>
-                <p className="mt-3 break-keep text-xs leading-5 text-[#68716f]">{item.detail}</p>
-                <div className="mt-5 text-xs leading-5 text-[#8a9390]">{item.date}</div>
+              <article key={item.number} className="border-b border-[#dce1de] py-4">
+                <div className="text-xs font-bold uppercase text-[#695a1b]">{item.category}</div>
+                <h3 className="mt-1 break-keep text-base font-semibold leading-6 text-[#202725]">{item.title}</h3>
+                <div className="mt-1 text-sm font-semibold leading-6 text-[#303735]">{item.number}</div>
+                <p className="break-keep text-xs leading-5 text-[#505b57]">{item.detail}</p>
+                <div className="mt-1 text-xs leading-5 text-[#505b57]">{item.date}</div>
               </article>
             ))}
           </div>
@@ -205,7 +205,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <BadgeCheck className="mt-1 h-4 w-4 shrink-0 text-[#8c7200]" />
             <p className="break-keep">{copy.certifications.note}</p>
           </div>
-          <div id="procurement-history" className="mt-10 scroll-mt-24 border-t border-[#9fa8a5] pt-6">
+          <div id="procurement-history" className="mt-5 scroll-mt-24 border-t border-[#c6ceca] pt-4">
             <h3 className="text-lg font-semibold text-[#202725]">{copy.procurementHistory.heading}</h3>
             <div className="mt-3 grid gap-3 border-b border-[#d7dcda] pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
               <div>
@@ -219,12 +219,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      <section className="border-t border-[#d2d7d4] bg-[#f5f6f4] py-10 lg:py-16">
-        <div className="container-custom grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
+      <section className="site-band">
+        <div className="container-custom grid gap-4 lg:grid-cols-[0.75fr_1.25fr] lg:gap-10">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#8c7200]">Company Info</div>
+            <div className="page-kicker">Company Info</div>
             <h2 className="mt-4 break-keep text-2xl font-bold tracking-normal text-[#151a19] lg:text-3xl">{isKo ? '회사 기본정보' : 'Company information'}</h2>
-            <div className="mt-8 flex flex-col items-start gap-4">
+            <div className="mt-4 flex flex-wrap items-start gap-4">
               <Link href="/news" className="inline-flex items-center gap-2 border-b border-[#151a19] pb-1 text-sm font-semibold text-[#151a19]">
                 {copy.links.news}
                 <ArrowRight className="h-4 w-4" />

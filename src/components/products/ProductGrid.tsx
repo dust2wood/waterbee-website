@@ -45,7 +45,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap gap-x-7 gap-y-3 border-b border-[#cfd5d2] lg:mb-8">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-[#dce1de] pb-4 lg:mb-7" role="group" aria-label={isKo ? '제품군 필터' : 'Product group filter'}>
         {(['all', ...groupOrder] as GroupFilter[]).map((group) => {
           const label = group === 'all' ? (isKo ? '전체 제품' : 'All Products') : (isKo ? groupCopy[group].ko : groupCopy[group].en)
           const active = selectedGroup === group
@@ -55,16 +55,15 @@ export default function ProductGrid({ products }: { products: Product[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedGroup(group)}
-              className={`relative pb-4 text-sm font-semibold transition-colors ${active ? 'text-[#151a19]' : 'text-[#7a8380] hover:text-[#303735]'}`}
+              className={`min-h-11 rounded-sm border px-2.5 text-xs font-semibold transition-colors sm:px-3.5 sm:text-sm ${active ? 'border-[#263a32] bg-[#263a32] text-white' : 'border-[#dce1de] text-[#505b57] hover:border-[#6c8077] hover:bg-[#f6f8f6]'}`}
             >
               {label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500" />}
             </button>
           )
         })}
       </div>
 
-      <div className="space-y-10 lg:space-y-12">
+      <div className="space-y-7 lg:space-y-9">
         {visibleGroups.map((group) => {
           const groupProducts = products.filter((product) => product.group === group)
           if (groupProducts.length === 0) return null
@@ -72,19 +71,19 @@ export default function ProductGrid({ products }: { products: Product[] }) {
 
           return (
             <section key={group}>
-              <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4">
                 <div>
-                  <h2 className="text-2xl font-bold tracking-normal text-[#151a19]">
+                  <h2 className="break-keep text-xl font-bold text-[#151a19] sm:text-2xl">
                     {isKo ? copy.ko : copy.en}
                   </h2>
-                  <p className="mt-2 text-sm text-[#68716f]">
+                  <p className="mt-1 break-keep text-sm leading-6 text-[#505b57]">
                     {isKo ? copy.descriptionKo : copy.descriptionEn}
                   </p>
                 </div>
-                <div className="text-xs text-[#8a9390]">{String(groupProducts.length).padStart(2, '0')}</div>
+                <div className="text-xs font-semibold tabular-nums text-[#596361]">{String(groupProducts.length).padStart(2, '0')}</div>
               </div>
 
-              <div className={`grid border-l border-t border-[#d7dcda] sm:grid-cols-2 ${group === 'instrumentation' || group === 'smartfarm' || group === 'accessory' ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+              <div className={`grid border-t border-[#c6ceca] sm:grid-cols-2 sm:border-l ${group === 'instrumentation' || group === 'smartfarm' || group === 'accessory' ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
                 {groupProducts.map((product) => (
                   <ProductCard key={product.slug} product={product} />
                 ))}

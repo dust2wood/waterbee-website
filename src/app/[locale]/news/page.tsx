@@ -40,36 +40,32 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
       />
       <JsonLd data={companyNewsCollectionJsonLd(locale, companyNewsItems)} />
 
-      <section className="border-b border-[#d7dcda] bg-[#f1f3f1] py-10 lg:py-14">
-        <div className="container-custom grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-20">
+      <section className="page-intro">
+        <div className="container-custom grid gap-2.5 lg:grid-cols-[0.75fr_1.25fr] lg:items-end lg:gap-10">
           <div>
-            <div className="text-xs font-bold uppercase text-[#8c7200]">News &amp; Press</div>
-            <h1 className="mt-5 break-keep text-4xl font-bold leading-[1.2] tracking-normal text-[#151a19] lg:text-6xl">
+            <div className="page-kicker">News &amp; Press</div>
+            <h1 className="page-title">
               {isKo ? '워터비 소식' : 'Waterbee News'}
             </h1>
           </div>
           <div className="max-w-2xl">
-            <p className="break-keep text-base leading-8 text-[#596361] lg:text-lg">
+            <p className="break-keep text-sm leading-6 text-[#505b57] sm:text-base sm:leading-7">
               {isKo
                 ? '수질계측 기술 실증, 기업 협력과 국내외 사업 활동에 관한 워터비 소식.'
                 : 'Press coverage of Waterbee technology validation, corporate collaboration and market development in Korea and abroad.'}
             </p>
-            <div className="mt-7 flex gap-8 border-t border-[#c8cecb] pt-5 text-sm text-[#68716f]">
-              <div><strong className="mr-2 text-xl text-[#202725]">{items.length}</strong>{isKo ? '건의 기사' : 'articles'}</div>
-              <div><strong className="mr-2 text-xl text-[#202725]">{years.length}</strong>{isKo ? '개 연도' : 'years'}</div>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-10 lg:py-16">
+      <section className="site-band">
         <div className="container-custom">
           {years.map((year) => {
             const yearItems = items.filter((item) => item.date.startsWith(year))
 
             return (
-              <div key={year} className="grid gap-6 border-b border-[#cfd5d2] py-10 first:pt-0 lg:grid-cols-[180px_1fr] lg:gap-12">
-                <h2 className="text-3xl font-bold tracking-normal text-[#202725]">{year}</h2>
+              <div key={year} className="grid gap-2.5 py-5 first:pt-0 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-8">
+                <h2 className="text-2xl font-bold text-[#202725] lg:text-3xl">{year}</h2>
                 <div className="border-t border-[#9fa8a5]">
                   {yearItems.map((item) => (
                     <a
@@ -77,18 +73,18 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group grid gap-4 border-b border-[#d2d7d4] px-1 py-7 transition-colors hover:bg-[#f7f8f6] sm:grid-cols-[132px_1fr_24px] sm:px-3"
+                      className="group grid grid-cols-[minmax(0,1fr)_18px] gap-x-2 gap-y-2 border-b border-[#dce1de] py-3.5 transition-colors hover:bg-[#f6f8f6] sm:grid-cols-[132px_minmax(0,1fr)_20px] sm:gap-x-4 sm:px-2 sm:py-4"
                     >
-                      <div className="text-xs leading-6 text-[#737c79]">
+                      <div className="col-span-2 flex flex-wrap items-baseline gap-x-2 text-xs leading-5 text-[#505b57] sm:col-span-1 sm:block">
                         <time dateTime={item.date}>{item.date.replaceAll('-', '.')}</time>
-                        <div className="break-keep font-semibold text-[#8c7200]">{item.publisher}</div>
-                        <div className="mt-1 break-keep text-[#7a8380]">{item.category}</div>
+                        <div className="break-keep font-semibold text-[#695a1b]">{item.publisher}</div>
+                        <div className="break-keep text-[#505b57]">{item.category}</div>
                       </div>
                       <div>
-                        <h3 className="break-keep text-lg font-semibold leading-7 text-[#202725] sm:text-xl">{item.title}</h3>
-                        <p className="mt-3 break-keep text-sm leading-7 text-[#68716f]">{item.summary}</p>
+                        <h3 className="break-keep text-base font-semibold leading-6 text-[#202725] sm:text-lg">{item.title}</h3>
+                        <p className="mt-1.5 break-keep text-sm leading-6 text-[#505b57]">{item.summary}</p>
                       </div>
-                      <ArrowUpRight className="mt-1 h-4 w-4 text-[#7a8380] transition-colors group-hover:text-[#151a19]" />
+                      <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 text-[#505b57] transition-colors group-hover:text-[#151a19]" />
                     </a>
                   ))}
                 </div>

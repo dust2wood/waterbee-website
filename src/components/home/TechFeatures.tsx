@@ -13,37 +13,34 @@ export default function TechFeatures() {
   }))
 
   return (
-    <section className="bg-[#f5f6f4] py-10 lg:py-16">
+    <section className="site-band">
       <div className="container-custom">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.5fr] lg:gap-20">
+        <div className="grid gap-4 lg:grid-cols-[0.85fr_1.5fr] lg:items-start lg:gap-12">
           <div>
-            <div className="mb-4 text-xs font-bold uppercase text-[#8c7200]">{t('badge')}</div>
-            <h2
-              className="text-3xl font-bold leading-[1.25] tracking-normal text-[#151a19] lg:text-4xl"
-              dangerouslySetInnerHTML={{ __html: t('title').replace(/\n/g, '<br/>') }}
-            />
-            <p className="mt-5 max-w-md text-sm leading-7 text-[#68716f] sm:text-base">{t('subtitle')}</p>
+            <div className="page-kicker">{t('badge')}</div>
+            <h2 className="page-title whitespace-pre-line">{t('title')}</h2>
+            <p className="mt-2 max-w-md break-keep text-sm leading-6 text-[#505b57] sm:text-base">{t('subtitle')}</p>
             <Link
               href="/technology"
-              className="mt-7 inline-flex items-center gap-2 border-b border-[#151a19] pb-1 text-sm font-semibold text-[#151a19]"
+              className="tech-link mt-1"
             >
               {t('cta')}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid border-t border-[#aeb6b3] md:grid-cols-3">
+          <div className="grid border-y border-[#c6ceca] sm:grid-cols-3">
             {items.map((item, index) => (
               <article
                 key={item.title}
-                className="border-b border-[#cbd1ce] py-6 md:border-b-0 md:border-r md:px-6 md:py-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+                className="border-b border-[#dce1de] py-3.5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-4 sm:py-5 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase text-[#8c7200]">{item.tag}</span>
-                  <span className="text-xs tabular-nums text-[#89918f]">0{index + 1}</span>
+                  <span className="text-xs font-semibold uppercase text-[#695a1b]">{item.tag}</span>
+                  <span className="text-xs tabular-nums text-[#596361]">0{index + 1}</span>
                 </div>
-                <h3 className="mt-6 text-xl font-semibold leading-7 text-[#171c1b] md:mt-8">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[#68716f]">{item.description}</p>
+                <h3 className="mt-2 break-keep text-lg font-semibold leading-6 text-[#171c1b]">{item.title}</h3>
+                <p className="mt-1.5 break-keep text-sm leading-6 text-[#505b57]">{item.description}</p>
               </article>
             ))}
           </div>

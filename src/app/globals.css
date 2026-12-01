@@ -25,7 +25,7 @@
     background: #ffffff;
     color: #151a19;
     font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif;
-    font-variation-settings: 'wght' 450;
+    font-weight: 400;
     letter-spacing: 0;
     text-rendering: optimizeLegibility;
     word-break: keep-all;
@@ -50,6 +50,11 @@
     letter-spacing: 0;
   }
 
+  :focus-visible {
+    outline: 2px solid #8c7200;
+    outline-offset: 3px;
+  }
+
   ::selection {
     background: #f5c400;
     color: #151a19;
@@ -65,8 +70,29 @@
     @apply py-8 sm:py-12 lg:py-16;
   }
 
+  .site-band {
+    @apply border-b border-[#dce1de] bg-white py-7 sm:py-9 lg:py-11;
+  }
+
+  .page-intro {
+    @apply border-b border-[#dce1de] bg-white py-6 sm:py-8 lg:py-9;
+  }
+
+  .page-title {
+    @apply break-keep text-3xl font-bold leading-tight text-[#151a19] lg:text-4xl;
+  }
+
+  .page-kicker {
+    @apply mb-2.5 flex items-center gap-2.5 text-xs font-bold uppercase text-[#695a1b];
+  }
+
+  .page-kicker::before {
+    content: '';
+    @apply h-0.5 w-5 shrink-0 bg-gold-500;
+  }
+
   .tech-section {
-    @apply scroll-mt-20 py-8 lg:scroll-mt-24 lg:py-12;
+    @apply scroll-mt-20 border-b border-[#dce1de] py-7 sm:py-9 lg:scroll-mt-24 lg:py-11;
   }
 
   .tech-kicker {
@@ -78,7 +104,7 @@
   }
 
   .tech-intro {
-    @apply mt-3 max-w-3xl text-sm leading-7 text-[#596361];
+    @apply mt-2 max-w-3xl break-keep text-sm leading-6 text-[#505b57] sm:text-base sm:leading-7;
   }
 
   .tech-link {
@@ -96,11 +122,11 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-[#151a19] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#343a38];
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[#202825] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#38443f] sm:px-5;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 border border-[#9ca5a2] px-6 py-3 text-sm font-semibold text-[#151a19] transition-colors hover:border-[#151a19];
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#a9b2ad] px-4 py-2.5 text-sm font-semibold text-[#202825] transition-colors hover:border-[#202825] hover:bg-[#f6f8f6] sm:px-5;
   }
 
   .btn-outline {

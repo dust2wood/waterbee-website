@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useTranslations } from 'next-intl'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { Menu, Phone } from 'lucide-react'
 import { clsx } from 'clsx'
@@ -15,14 +15,19 @@ const navItems = [
   { key: 'downloads', href: '/downloads' },
   { key: 'news', href: '/news' },
   { key: 'about', href: '/about' },
-  { key: 'contact', href: '/contact' },
 ] as const
 
 export default function Header() {
   const t = useTranslations('nav')
+  const isKo = useLocale() === 'ko'
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const closeMenu = useCallback(() => {
+    setMobileOpen(false)
+    menuButton.current?.focus()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -40,7 +45,7 @@ export default function Header() {
             : 'border-[#e3e7e5]',
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-custom">
           <div className="flex h-16 items-center justify-between lg:h-20">
             {/* 로고 */}
             <Link href="/" className="flex items-center group">
@@ -54,11 +59,12 @@ export default function Header() {
             </Link>
 
             {/* 데스크톱 네비게이션 */}
-            <nav className="hidden items-center gap-5 xl:gap-8 lg:flex">
+            <nav aria-label={isKo ? '주 메뉴' : 'Main menu'} className="hidden items-center gap-6 lg:flex xl:gap-8">
               {navItems.map((item) => (
                 <Link
                   key={item.key}
                   href={item.href}
+                  aria-current={pathname === item.href ? 'page' : undefined}
                   className={clsx(
                     'relative py-2 text-sm font-semibold transition-colors duration-200',
                     'after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gold-500 after:scale-x-0 after:transition-transform after:duration-200 hover:after:scale-x-100',
@@ -84,7 +90,7 @@ export default function Header() {
               </a>
               <Link
                 href="/contact"
-                className="bg-[#151a19] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#343a38]"
+                className="btn-primary"
               >
                 {t('contact')}
               </Link>
@@ -92,9 +98,13 @@ export default function Header() {
 
             {/* 모바일 메뉴 버튼 */}
             <button
+              ref={menuButton}
+              type="button"
               onClick={() => setMobileOpen(true)}
-              className="p-2 text-[#353d3b] transition-colors hover:bg-[#f1f3f1] lg:hidden"
-              aria-label="메뉴 열기"
+              className="grid h-11 w-11 place-items-center rounded-sm text-[#263a32] transition-colors hover:bg-[#f6f8f6] lg:hidden"
+              aria-label={isKo ? '메뉴 열기' : 'Open menu'}
+              aria-controls="mobile-menu"
+              aria-expanded={mobileOpen}
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -102,7 +112,7 @@ export default function Header() {
         </div>
       </header>
 
-      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileMenu isOpen={mobileOpen} onClose={closeMenu} />
     </>
   )
 }

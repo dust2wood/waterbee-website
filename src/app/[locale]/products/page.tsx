@@ -48,7 +48,7 @@ export default async function ProductsPage({
         ])}
       />
       <JsonLd data={productCollectionJsonLd(locale, products)} />
-      <div className="border-b border-[#d7dcda] bg-[#f3f5f3] py-8 lg:py-10">
+      <div className="page-intro">
         <div className="container-custom">
           <SectionTitle
             badge={t('badge')}
@@ -61,7 +61,7 @@ export default async function ProductsPage({
         </div>
       </div>
 
-      <div className="container-custom py-8 lg:py-10">
+      <div className="container-custom py-5 sm:py-7 lg:py-9">
         <ProductGrid products={products} />
       </div>
     </div>

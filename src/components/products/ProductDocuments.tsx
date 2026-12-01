@@ -11,19 +11,19 @@ export default function ProductDocuments({ isKo, slug }: { isKo: boolean; slug?:
   if (!manuals.length && !communication.length) return null
 
   return (
-    <section id="product-documents" aria-labelledby="product-documents-title" className="scroll-mt-36 border-b border-[#d7dcda] py-8 lg:scroll-mt-40 lg:py-10">
-      <div className="container-custom grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
+    <section id="product-documents" aria-labelledby="product-documents-title" className="scroll-mt-36 border-b border-[#dce1de] py-6 sm:py-8 lg:scroll-mt-40 lg:py-9">
+      <div className="container-custom">
         <h2 id="product-documents-title" className="break-keep text-2xl font-bold text-[#202725]">
           {isKo ? '매뉴얼 · 통신 자료' : 'Manuals & communication'}
         </h2>
-        <div className="min-w-0 divide-y divide-[#d7dcda] border-y border-[#aeb6b3]">
+        <div className="mt-3.5 grid min-w-0 divide-y divide-[#dce1de] border-y border-[#c6ceca] md:mt-4 md:grid-cols-[1.05fr_0.95fr] md:gap-x-6 md:divide-x md:divide-y-0">
           {groups.filter(({ documents }) => documents.length).map(({ title, documents }) => (
-            <div key={title} className="py-4">
-              <h3 className="mb-2 text-xs font-semibold text-[#596361]">{title}</h3>
-              <ul className="space-y-2">
+            <div key={title} className="min-w-0 py-2.5 sm:py-3 md:[&:not(:first-child)]:pl-6">
+              <h3 className="mb-1 text-xs font-semibold text-[#505b57]">{title}</h3>
+              <ul>
                 {documents.map((document) => (
                   <li key={document.file}>
-                    <a href={document.file} download className="grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-2 text-[#202725] hover:bg-[#f3f5f3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7200]">
+                    <a href={document.file} download className="grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-[#202725] hover:bg-[#f6f8f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7200]">
                       <span className="min-w-0">
                         <span className="block break-keep text-sm font-semibold leading-6">{isKo ? document.title : document.titleEn}</span>
                         <span className="block text-xs leading-5 text-[#596361]">{document.model} · {isKo ? '국문' : 'Korean'}</span>

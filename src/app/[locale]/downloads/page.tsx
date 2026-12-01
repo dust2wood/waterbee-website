@@ -23,12 +23,12 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
   return (
     <div className="min-h-screen bg-white pt-16 text-[#202725] lg:pt-20">
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: isKo ? '홈' : 'Home' }, { name: isKo ? '자료실' : 'Downloads', path: '/downloads' }])} />
-      <div className="border-b border-[#d7dcda] py-4"><div className="container-custom"><Breadcrumb items={[{ label: isKo ? '홈' : 'Home', href: '/' }, { label: isKo ? '자료실' : 'Downloads' }]} /></div></div>
-      <section className="border-b border-[#d7dcda] bg-[#f3f5f3] py-10 lg:py-14">
+      <div className="border-b border-[#dce1de] py-2.5 sm:py-3"><div className="container-custom"><Breadcrumb items={[{ label: isKo ? '홈' : 'Home', href: '/' }, { label: isKo ? '자료실' : 'Downloads' }]} /></div></div>
+      <section className="page-intro">
         <div className="container-custom">
-          <p className="text-xs font-bold text-[#8c7200]">WATERBEE / DOWNLOADS</p>
-          <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{isKo ? '자료실' : 'Downloads'}</h1>
-          <p className="mt-4 break-keep text-base leading-7 text-[#596361]">{isKo ? '수질계측기 사용자 설명서 · 통신 자료 · 외형도 및 CAD' : 'Water quality instrument manuals, communication guides and CAD drawings'}</p>
+          <p className="page-kicker">WATERBEE / DOWNLOADS</p>
+          <h1 className="page-title">{isKo ? '자료실' : 'Downloads'}</h1>
+          <p className="tech-intro">{isKo ? '수질계측기 사용자 설명서 · 통신 자료 · 외형도 및 CAD' : 'Water quality instrument manuals, communication guides and CAD drawings'}</p>
         </div>
       </section>
       <ProductDocuments isKo={isKo} />

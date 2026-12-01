@@ -90,7 +90,7 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
-      <div className="border-b border-[#d7dcda] bg-[#f1f3f1] py-8 lg:py-12">
+      <div className="page-intro">
         <div className="container-custom">
           <AnimatedSection>
             <SectionTitle
@@ -105,8 +105,8 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
         </div>
       </div>
 
-      <div className="container-custom py-8 lg:py-12">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
+      <div className="container-custom py-6 sm:py-8 lg:py-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10">
           {/* 문의 폼 */}
           <div>
             <AnimatedSection>

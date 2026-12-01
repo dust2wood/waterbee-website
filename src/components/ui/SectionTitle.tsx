@@ -30,18 +30,19 @@ export default function SectionTitle({
         className,
       ))}
     >
-      {badge && <div className="mb-3 text-xs font-bold uppercase text-[#8c7200]">{badge}</div>}
+      {badge && <div className={clsx('page-kicker', align === 'center' && 'justify-center', align === 'right' && 'justify-end')}>{badge}</div>}
       <TitleTag
         className={clsx(
-          'text-3xl lg:text-4xl font-bold text-[#151a19] leading-tight tracking-normal',
+          'page-title whitespace-pre-line',
           titleClassName,
         )}
-        dangerouslySetInnerHTML={{ __html: title.replace(/\n/g, '<br/>') }}
-      />
+      >
+        {title}
+      </TitleTag>
       {subtitle && (
         <p
           className={clsx(
-            'mt-4 max-w-2xl text-base leading-7 text-[#68716f] lg:text-lg',
+            'mt-2 max-w-2xl break-keep text-sm leading-6 text-[#505b57] sm:text-base sm:leading-7',
             align === 'center' && 'mx-auto',
             align === 'left' && 'mx-0',
             align === 'right' && 'ml-auto',

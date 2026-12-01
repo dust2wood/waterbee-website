@@ -43,7 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <JsonLd data={homePageJsonLd(locale)} />
       <HeroSection />
-      <ProductHighlight />
+      <ProductHighlight locale={locale} />
       <TechFeatures />
       <ApplicationsSection />
       <CompanyIdentitySection locale={locale} />

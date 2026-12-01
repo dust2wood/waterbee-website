@@ -1,7 +1,5 @@
-'use client'
-
 import Image from 'next/image'
-import { useLocale, useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { getFeaturedProducts } from '@/lib/products'
@@ -14,66 +12,66 @@ const imageSizing: Record<string, string> = {
   wbec10: 'h-[55%] w-[48%]',
 }
 
-export default function ProductHighlight() {
-  const t = useTranslations('product_highlight')
-  const locale = useLocale()
+export default async function ProductHighlight({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'product_highlight' })
   const isKo = locale === 'ko'
   const products = getFeaturedProducts()
 
   return (
-    <section className="bg-white py-8 lg:py-12">
+    <section id="featured-products" className="site-band scroll-mt-16 lg:scroll-mt-20">
       <div className="container-custom">
-        <div className="mb-6 flex flex-col gap-5 border-b border-[#cfd5d2] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-4 flex flex-col gap-2.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-3 text-xs font-bold uppercase text-[#8c7200]">{t('badge')}</div>
-            <h2 className="text-3xl font-bold tracking-normal text-[#151a19] lg:text-4xl">{t('title')}</h2>
-            <p className="mt-3 text-sm leading-6 text-[#68716f] sm:text-base">{t('subtitle')}</p>
+            <div className="page-kicker">{t('badge')}</div>
+            <h2 className="page-title">{t('title')}</h2>
+            <p className="mt-2 break-keep text-sm leading-6 text-[#505b57] sm:text-base">{t('subtitle')}</p>
           </div>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1f2927] hover:text-[#8c7200]"
+            className="tech-link w-fit shrink-0"
           >
             {t('view_all')}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 border-l border-t border-[#d8ddda] lg:grid-cols-5">
+        <div className="grid border-t border-[#c6ceca] sm:grid-cols-3 lg:grid-cols-5">
           {products.map((product) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="group flex flex-col border-b border-r border-[#d8ddda] bg-white transition-colors hover:bg-[#fafbf9]"
+              className="group grid min-w-0 grid-cols-[76px_minmax(0,1fr)_16px] items-center gap-3 border-b border-[#dce1de] px-1 py-1.5 transition-colors hover:bg-[#f6f8f6] sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:border-r sm:px-3 sm:py-2.5 sm:last:border-r-0 lg:px-4"
             >
-              <div className="relative flex h-[180px] shrink-0 items-center justify-center bg-[#f1f3f1] sm:h-[220px]">
+              <div className="relative flex h-[94px] shrink-0 items-center justify-center sm:h-[137px] lg:h-[157px]">
                 <div className={`relative ${imageSizing[product.slug] ?? 'h-[78%] w-[78%]'}`}>
                   <Image
                     src={product.image}
-                    alt={isKo ? product.name : product.nameEn}
+                    alt=""
                     fill
                     className="object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.025]"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    sizes="(max-width: 639px) 76px, (max-width: 1023px) 28vw, 18vw"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <div className="text-[11px] font-bold uppercase text-[#8c7200]">{product.model}</div>
-                <h3 className="mt-2 min-h-12 text-base font-semibold leading-6 text-[#171c1b]">
+              <div className="flex min-w-0 flex-1 flex-col sm:px-1 sm:pb-2">
+                <div className="text-xs font-bold uppercase text-[#695a1b]">{product.model}</div>
+                <h3 className="mt-0.5 break-keep text-base font-semibold leading-5 text-[#171c1b] sm:mt-1 sm:min-h-10">
                   {isKo ? product.name : product.nameEn}
                 </h3>
-                <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+                <div className="mt-auto flex items-end justify-between gap-1 pt-1 sm:pt-2">
                   <div>
-                    <div className="text-[11px] text-[#78817f]">
+                    <div className="hidden text-xs text-[#596361] sm:block">
                       {isKo ? product.specs[0].label : product.specs[0].labelEn}
                     </div>
-                    <div className="mt-1 text-xs font-medium leading-5 text-[#303836]">
+                    <div className="break-keep text-xs leading-5 text-[#505b57] sm:mt-0.5">
                       {isKo ? product.specs[0].value : product.specs[0].valueEn}
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8d9693] transition-colors group-hover:text-[#151a19]" />
+                  <ArrowUpRight aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#596361] transition-colors group-hover:text-[#151a19] sm:block" />
                 </div>
               </div>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-[#596361] sm:hidden" />
             </Link>
           ))}
         </div>

@@ -13,7 +13,7 @@ export default function ProductDrawings({ drawing, isKo }: { drawing: ProductDra
     : (isKo ? '설치홀 배치' : 'Mounting holes')
 
   return (
-    <section id="drawings" className="scroll-mt-36 border-b border-[#d7dcda] py-12 lg:scroll-mt-40 lg:py-16">
+    <section id="drawings" className="site-band scroll-mt-36 lg:scroll-mt-40">
       <div className="container-custom">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#aeb6b3] pb-5">
           <div>

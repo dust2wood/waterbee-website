@@ -51,7 +51,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
-      <div className="border-b border-[#d7dcda] py-4">
+      <div className="border-b border-[#dce1de] py-2.5 sm:py-3">
         <div className="container-custom">
           <Breadcrumb
             items={[
@@ -63,12 +63,20 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </div>
       </div>
 
-      <section className="border-b border-[#d7dcda]">
-        <div className="container-custom grid lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="border-[#d7dcda] py-8 lg:border-r lg:py-12 lg:pr-12">
-            <div className="relative flex h-[350px] items-center justify-center overflow-hidden bg-[#f1f3f1] sm:h-[540px] [&_img]:max-h-full">
+      <section className="site-band">
+        <div className="container-custom grid gap-y-4 lg:grid-cols-[1fr_0.95fr] lg:gap-x-12 lg:gap-y-5">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <div className="page-kicker mb-0 flex-wrap gap-y-1">
+              {product.model}
+              <span className="font-medium normal-case text-[#596361]">{isKo ? product.category : product.categoryEn}</span>
+            </div>
+            <h1 className="mt-2 break-keep text-[28px] font-bold leading-tight text-[#151a19] sm:text-4xl lg:text-[42px]">{title}</h1>
+            <p className="mt-2.5 break-keep text-sm leading-6 text-[#505b57] sm:text-base sm:leading-7">{isKo ? product.shortDescription : product.shortDescriptionEn}</p>
+          </div>
+          <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <div className="relative flex h-[242px] items-center justify-center overflow-hidden rounded-sm sm:h-[345px] lg:h-[405px]">
               {isPhoto ? (
-                <Image src={activeImage} alt={title} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 55vw" />
+                <Image src={activeImage} alt={title} fill priority className="object-contain" sizes="(max-width: 1023px) 95vw, 50vw" />
               ) : (
                 <div className={`relative max-h-[90%] ${imageSizing[product.slug] ?? 'h-[340px] w-[76%] sm:h-[450px]'}`}>
                   <Image
@@ -78,17 +86,17 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     priority
                     unoptimized={activeImage.endsWith('.svg')}
                     className={`object-contain ${isSeamlessRender ? '' : 'mix-blend-multiply'}`}
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1023px) 80vw, 43vw"
                   />
                   {isSeamlessRender && (
-                    <span className="pointer-events-none absolute inset-0 shadow-[inset_0_0_38px_32px_#f1f3f1]" />
+                    <span className="pointer-events-none absolute inset-0 shadow-[inset_0_0_22px_16px_white] lg:shadow-[inset_0_0_38px_26px_white]" />
                   )}
                 </div>
               )}
             </div>
 
             {product.gallery.length > 1 && (
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-2 flex flex-wrap justify-center gap-2">
                 {product.gallery.map((image, index) => (
                   <button
                     key={image}
@@ -96,7 +104,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     onClick={() => setActiveImage(image)}
                     aria-label={`${product.model} ${isKo ? '제품 사진' : 'product view'} ${index + 1}`}
                     aria-pressed={activeImage === image}
-                    className={`relative h-20 overflow-hidden border bg-[#f1f3f1] ${activeImage === image ? 'border-[#151a19]' : 'border-[#d7dcda]'}`}
+                    className={`relative h-14 w-16 overflow-hidden rounded-sm border bg-white sm:h-16 sm:w-[76px] ${activeImage === image ? 'border-[#827027] ring-1 ring-[#827027]' : 'border-[#dce1de] hover:border-[#6c8077]'}`}
                   >
                     <Image
                       src={image}
@@ -104,7 +112,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                       fill
                       unoptimized={image.endsWith('.svg')}
                       className={isPhoto ? 'object-cover' : 'object-contain p-2 mix-blend-multiply'}
-                      sizes="160px"
+                      sizes="76px"
                     />
                   </button>
                 ))}
@@ -112,26 +120,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             )}
           </div>
 
-          <div className="flex min-w-0 items-center pb-8 pt-2 lg:py-12 lg:pl-14">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
             <div className="w-full">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase">
-                <span className="text-[#8c7200]">{product.model}</span>
-                <span className="text-[#7a8380]">{isKo ? product.category : product.categoryEn}</span>
-              </div>
-              <h1 className="mt-5 break-keep text-4xl font-bold leading-[1.18] tracking-normal text-[#151a19] lg:text-5xl">{title}</h1>
-              <p className="mt-6 text-base leading-8 text-[#68716f]">{isKo ? product.shortDescription : product.shortDescriptionEn}</p>
-
-              <dl className="mt-9 border-t border-[#aeb6b3]">
+              <dl className="border-t border-[#c6ceca]">
                 {product.specs.slice(0, 4).map((spec) => (
-                  <div key={spec.label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] gap-4 border-b border-[#d7dcda] py-4 text-sm">
-                    <dt className="text-[#7a8380]">{isKo ? spec.label : spec.labelEn}</dt>
-                    <dd className="font-semibold leading-6 text-[#202725]">{isKo ? spec.value : spec.valueEn}</dd>
+                  <div key={spec.label} className="grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] gap-3 border-b border-[#dce1de] py-2.5 text-sm leading-5 sm:py-3">
+                    <dt className="break-keep text-[#505b57]">{isKo ? spec.label : spec.labelEn}</dt>
+                    <dd className="break-keep font-semibold text-[#202725]">{isKo ? spec.value : spec.valueEn}</dd>
                   </div>
                 ))}
               </dl>
 
               {product.group === 'instrumentation' && (
-                <div className="mt-5 border-l-2 border-[#c9a72d] pl-4 text-sm leading-6 text-[#596361]">
+                <div className="mt-4 border-l-2 border-[#c9a72d] pl-3 text-sm leading-6 text-[#505b57]">
                   <p className="font-semibold text-[#202725]">{isKo ? '공급 구성' : 'System configuration'}</p>
                   <p className="mt-1">{product.slug === 'wbsc10'
                     ? (isKo ? '1채널 또는 2채널 구성. 연결 센서·출력 배정은 납품 사양 기준.' : 'One- or two-channel configurations. Sensor connections and output assignments follow the supplied specification.')
@@ -146,17 +147,17 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 </div>
               )}
 
-              {drawing && <a href="#drawings" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#596361] hover:text-[#151a19]"><Download className="h-4 w-4" />{isKo ? '외형도 · CAD 다운로드' : 'Outline drawing & CAD'}</a>}
+              {drawing && <a href="#drawings" className="tech-link mt-1.5"><Download className="h-4 w-4" />{isKo ? '외형도 · CAD 다운로드' : 'Outline drawing & CAD'}</a>}
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-3 flex flex-wrap gap-2.5">
                 <a
                   href={`mailto:support@waterbee.co.kr?subject=${encodeURIComponent(`[WATERBEE] ${product.model} ${isKo ? '제품 문의' : 'Product Inquiry'}`)}`}
-                  className="btn-primary justify-center sm:flex-1"
+                  className="btn-primary flex-1"
                 >
                   <Mail className="h-4 w-4" />
                   {t('inquiry')}
                 </a>
-                <a href="tel:1555-3534" className="btn-secondary justify-center sm:flex-1">
+                <a href="tel:1555-3534" className="btn-secondary shrink-0">
                   <Phone className="h-4 w-4" />
                   1555-3534
                 </a>
@@ -166,8 +167,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </div>
       </section>
 
-      <nav aria-label={isKo ? '제품 상세 항목' : 'Product sections'} className="sticky top-16 z-20 border-b border-[#d7dcda] bg-white lg:top-20">
-        <div className="container-custom flex gap-4 whitespace-nowrap text-xs font-semibold sm:gap-9 sm:text-sm">
+      <nav aria-label={isKo ? '제품 상세 항목' : 'Product sections'} className="sticky top-16 z-20 border-b border-[#d7dcda] bg-[#f8faf8] lg:top-20">
+        <div className="container-custom flex justify-between gap-2 whitespace-nowrap text-xs font-semibold sm:justify-start sm:gap-8 sm:text-sm">
           <a href="#overview" className="py-4 text-[#596361] hover:text-[#8c7200]">{t('overview')}</a>
           <a href="#specifications" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '주요 사양' : <><span className="sm:hidden">Specs</span><span className="hidden sm:inline">Specifications</span></>}</a>
           {drawing && <a href="#drawings" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '외형 치수' : 'Dimensions'}</a>}
@@ -175,7 +176,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </div>
       </nav>
 
-      <section id="overview" className="scroll-mt-36 py-8 lg:scroll-mt-40 lg:py-12">
+      <section id="overview" className="site-band scroll-mt-36 lg:scroll-mt-40">
         <div className="container-custom grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
           <div>
             <div className="text-xs font-bold uppercase text-[#8c7200]">{t('overview')}</div>
@@ -212,7 +213,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </section>
       )}
 
-      <section id="specifications" className="scroll-mt-36 bg-[#f3f5f3] py-8 lg:scroll-mt-40 lg:py-12">
+      <section id="specifications" className="site-band scroll-mt-36 lg:scroll-mt-40">
         <div className="container-custom">
           <ProductSpecTable specs={product.specs} />
           {product.slug === 'wbfc10' && (
