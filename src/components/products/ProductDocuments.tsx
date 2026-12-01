@@ -2,7 +2,7 @@ import { Download } from 'lucide-react'
 import { getProductDocuments } from '@/lib/productDocuments'
 
 export default function ProductDocuments({ isKo, slug }: { isKo: boolean; slug?: string }) {
-  const { manuals, communication } = getProductDocuments(slug)
+  const { manuals, communication } = getProductDocuments(slug, isKo)
   const groups = [
     { title: isKo ? '사용자 설명서' : 'User manuals', documents: manuals },
     { title: isKo ? '통신 자료' : 'Communication', documents: communication },
@@ -26,7 +26,7 @@ export default function ProductDocuments({ isKo, slug }: { isKo: boolean; slug?:
                     <a href={document.file} download className="grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-[#202725] hover:bg-[#f6f8f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8c7200]">
                       <span className="min-w-0">
                         <span className="block break-keep text-sm font-semibold leading-6">{isKo ? document.title : document.titleEn}</span>
-                        <span className="block text-xs leading-5 text-[#596361]">{document.model} · {isKo ? '국문' : 'Korean'}</span>
+                        <span className="block text-xs leading-5 text-[#596361]">{document.model} · {document.language === 'ko' ? (isKo ? '국문' : 'Korean') : (isKo ? '영문' : 'English')}</span>
                       </span>
                       <span className="flex items-center gap-1.5 text-xs font-bold text-[#596361]"><Download aria-hidden="true" className="h-4 w-4" />PDF</span>
                     </a>

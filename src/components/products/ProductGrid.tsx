@@ -70,7 +70,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           const copy = groupCopy[group]
 
           return (
-            <section key={group}>
+            <section key={group} id={group} className="scroll-mt-20 lg:scroll-mt-24">
               <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4">
                 <div>
                   <h2 className="break-keep text-xl font-bold text-[#151a19] sm:text-2xl">

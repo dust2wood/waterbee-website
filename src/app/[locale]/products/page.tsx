@@ -6,6 +6,8 @@ import JsonLd from '@/components/seo/JsonLd'
 import { getAllProducts } from '@/lib/products'
 import { createPageMetadata } from '@/lib/seo'
 import { breadcrumbJsonLd, productCollectionJsonLd } from '@/lib/structuredData'
+import { Link } from '@/i18n/navigation'
+import { Download } from 'lucide-react'
 
 export async function generateMetadata({
   params,
@@ -49,7 +51,7 @@ export default async function ProductsPage({
       />
       <JsonLd data={productCollectionJsonLd(locale, products)} />
       <div className="page-intro">
-        <div className="container-custom">
+        <div className="container-custom flex flex-wrap items-end justify-between gap-3">
           <SectionTitle
             badge={t('badge')}
             title={t('title')}
@@ -58,6 +60,10 @@ export default async function ProductsPage({
             align="left"
             className="mb-0"
           />
+          <Link href="/downloads#catalogues" className="btn-secondary">
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {locale === 'ko' ? '제품 카탈로그 PDF' : 'Product catalogue PDFs'}
+          </Link>
         </div>
       </div>
 

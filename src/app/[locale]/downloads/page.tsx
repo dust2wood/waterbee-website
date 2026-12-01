@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server'
 import JsonLd from '@/components/seo/JsonLd'
 import Breadcrumb from '@/components/ui/Breadcrumb'
 import ProductDocuments from '@/components/products/ProductDocuments'
+import CatalogueDownloads from '@/components/products/CatalogueDownloads'
 import { createPageMetadata } from '@/lib/seo'
 import { breadcrumbJsonLd } from '@/lib/structuredData'
 import DownloadsClient from './DownloadsClient'
@@ -11,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   return createPageMetadata({
     locale, path: '/downloads',
-    title: locale === 'ko' ? '자료실 | 매뉴얼·통신·CAD' : 'Downloads | Manuals, Modbus & CAD',
-    description: locale === 'ko' ? '워터비 탁도계·잔류염소계 사용자 설명서, WBSC10 Modbus RTU 통신 안내서, 수질계측기 외형도 및 CAD 자료.' : 'Waterbee turbidity and residual chlorine user manuals, WBSC10 Modbus RTU protocol guide, instrument outline drawings and CAD files.',
+    title: locale === 'ko' ? '자료실 | 카탈로그·매뉴얼·CAD' : 'Downloads | Catalogues, Manuals & CAD',
+    description: locale === 'ko' ? '워터비 수질계측기와 스마트 여과드레인 카탈로그, 탁도·잔류염소·pH·전기전도도 매뉴얼, Modbus RTU 안내서와 CAD.' : 'Waterbee instrument and filter-drain catalogues, user manuals for turbidity, residual chlorine, pH and conductivity, Modbus RTU guide and CAD.',
   })
 }
 
@@ -28,9 +29,14 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
         <div className="container-custom">
           <p className="page-kicker">WATERBEE / DOWNLOADS</p>
           <h1 className="page-title">{isKo ? '자료실' : 'Downloads'}</h1>
-          <p className="tech-intro">{isKo ? '수질계측기 사용자 설명서 · 통신 자료 · 외형도 및 CAD' : 'Water quality instrument manuals, communication guides and CAD drawings'}</p>
+          <nav aria-label={isKo ? '자료 유형' : 'Document types'} className="mt-3 flex flex-wrap gap-x-5">
+            <a href="#catalogues" className="tech-link">{isKo ? '카탈로그' : 'Catalogues'}</a>
+            <a href="#product-documents" className="tech-link">{isKo ? '매뉴얼 · 통신' : 'Manuals & communication'}</a>
+            <a href="#outline-drawings" className="tech-link">{isKo ? '외형도 · CAD' : 'Drawings & CAD'}</a>
+          </nav>
         </div>
       </section>
+      <CatalogueDownloads isKo={isKo} />
       <ProductDocuments isKo={isKo} />
       <DownloadsClient isKo={isKo} />
     </div>

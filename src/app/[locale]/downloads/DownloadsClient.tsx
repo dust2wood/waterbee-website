@@ -14,7 +14,7 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
     && `${item.model} ${item.name} ${item.nameEn}`.toLocaleLowerCase().includes(search))
 
   return (
-    <section aria-labelledby="drawing-downloads-title" className="container-custom py-6 sm:py-8 lg:py-10">
+    <section id="outline-drawings" aria-labelledby="drawing-downloads-title" className="container-custom scroll-mt-20 py-6 sm:py-8 lg:scroll-mt-24 lg:py-10">
       <h2 id="drawing-downloads-title" className="mb-4 text-2xl font-bold">{isKo ? '외형도 · CAD' : 'Outline drawings & CAD'}</h2>
       <div className="grid gap-3 border-b border-[#dce1de] pb-4 sm:grid-cols-[minmax(0,1fr)_210px]">
         <div>

@@ -46,7 +46,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const description = isKo ? product.description : product.descriptionEn
   const features = isKo ? product.features : product.featuresEn
   const drawing = getProductDrawing(product.slug)
-  const { manuals, communication } = getProductDocuments(product.slug)
+  const { manuals, communication } = getProductDocuments(product.slug, isKo)
   const hasDocuments = manuals.length > 0 || communication.length > 0
 
   return (
