@@ -7,7 +7,7 @@ const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.water
 export const SITE_URL = configuredSiteUrl.replace(/\/$/, '')
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const WEBSITE_ID = `${SITE_URL}/#website`
-export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/images/social/waterbee-og.png`
+export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/images/social/waterbee-share-v2.png`
 
 export const siteIdentity = {
   name: 'Waterbee',

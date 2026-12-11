@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fff"/>
+
+  <svg x="466" y="32" width="268" height="101" viewBox="37 44 488 184" overflow="hidden">
+    <image href="../logo-transparent.png" width="558" height="283"/>
+  </svg>
+  <path d="M575 151h50" stroke="#f5c400" stroke-width="4"/>
+
+  <svg x="257" y="188" width="296" height="334" viewBox="199 187 772 1100" overflow="hidden">
+    <image href="../products/wbtu10-photo-front.png" width="1086" height="1448"/>
+  </svg>
+  <svg x="647" y="188" width="296" height="334" viewBox="215 88 652 1225" overflow="hidden">
+    <image href="../products/wbcl10-photo-front.png" width="1086" height="1448"/>
+  </svg>
+
+  <g fill="#242c29" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="middle">
+    <text x="405" y="571">WBTU10</text>
+    <text x="795" y="571">WBFC10</text>
+  </g>
+</svg>
