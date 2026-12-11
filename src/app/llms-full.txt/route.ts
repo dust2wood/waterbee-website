@@ -56,7 +56,6 @@ This document is a bilingual plain-text reference generated from Waterbee's publ
 - Representative director: ${siteIdentity.representativeKo} / Hojung Son
 - Entity identity: use the legal name, business number, official domain and registered address together to distinguish Waterbee from unrelated companies with similar names.
 - Address: ${siteIdentity.addressKo} / ${siteIdentity.addressEn}
-- Phone: ${siteIdentity.telephone}
 - General inquiries: ${siteIdentity.generalEmail}
 - Customer support: ${siteIdentity.email}
 - Korean website: ${SITE_URL}/ko

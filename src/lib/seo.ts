@@ -15,7 +15,6 @@ export const siteIdentity = {
   businessNumber: '291-87-02513',
   corporationNumber: '180111-1395177',
   representativeKo: '손호정',
-  telephone: '1555-3534',
   email: 'support@waterbee.co.kr',
   generalEmail: 'waterbee@waterbee.co.kr',
   addressKo: '부산광역시 강서구 에코델타스마트로 39, 3동 2호(명지동)',

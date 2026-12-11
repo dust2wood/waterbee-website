@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
-import { ArrowLeft, Check, Download, Mail, Phone } from 'lucide-react'
+import { ArrowLeft, Check, Mail } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Product } from '@/lib/products'
 import ProductSpecTable from '@/components/products/ProductSpecTable'
@@ -48,6 +48,12 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const drawing = getProductDrawing(product.slug)
   const { manuals, communication } = getProductDocuments(product.slug, isKo)
   const hasDocuments = manuals.length > 0 || communication.length > 0
+  const sectionLinks = [
+    { label: t('overview'), href: '#overview' },
+    { label: isKo ? '주요 사양' : 'Specs', href: '#specifications' },
+    ...(drawing ? [{ label: isKo ? '외형 치수' : 'Dimensions', href: '#drawings' }] : []),
+    ...(drawing || hasDocuments ? [{ label: isKo ? '다운로드' : 'Downloads', href: hasDocuments ? '#product-documents' : '#downloads' }] : []),
+  ]
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
@@ -72,6 +78,9 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             </div>
             <h1 className="mt-2 break-keep text-[28px] font-bold leading-tight text-[#151a19] sm:text-4xl lg:text-[42px]">{title}</h1>
             <p className="mt-2.5 break-keep text-sm leading-6 text-[#505b57] sm:text-base sm:leading-7">{isKo ? product.shortDescription : product.shortDescriptionEn}</p>
+            <nav aria-label={isKo ? '제품 상세 항목' : 'Product sections'} className="mt-3 flex flex-wrap gap-x-4 border-t border-[#dce1de] sm:gap-x-6">
+              {sectionLinks.map(({ label, href }) => <a key={href} href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#324c41] hover:underline hover:underline-offset-4">{label}</a>)}
+            </nav>
           </div>
           <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <div className="relative flex h-[242px] items-center justify-center overflow-hidden rounded-sm sm:h-[345px] lg:h-[405px]">
@@ -147,34 +156,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 </div>
               )}
 
-              {drawing && <a href="#drawings" className="tech-link mt-1.5"><Download className="h-4 w-4" />{isKo ? '외형도 · CAD 다운로드' : 'Outline drawing & CAD'}</a>}
-
               <div className="mt-3 flex flex-wrap gap-2.5">
                 <a
                   href={`mailto:support@waterbee.co.kr?subject=${encodeURIComponent(`[WATERBEE] ${product.model} ${isKo ? '제품 문의' : 'Product Inquiry'}`)}`}
-                  className="btn-primary flex-1"
+                  className="btn-primary"
                 >
                   <Mail className="h-4 w-4" />
-                  {t('inquiry')}
-                </a>
-                <a href="tel:1555-3534" className="btn-secondary shrink-0">
-                  <Phone className="h-4 w-4" />
-                  1555-3534
+                  {isKo ? '제품 이메일 문의' : 'Email about this product'}
                 </a>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <nav aria-label={isKo ? '제품 상세 항목' : 'Product sections'} className="sticky top-16 z-20 border-b border-[#d7dcda] bg-[#f8faf8] lg:top-20">
-        <div className="container-custom flex justify-between gap-2 whitespace-nowrap text-xs font-semibold sm:justify-start sm:gap-8 sm:text-sm">
-          <a href="#overview" className="py-4 text-[#596361] hover:text-[#8c7200]">{t('overview')}</a>
-          <a href="#specifications" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '주요 사양' : <><span className="sm:hidden">Specs</span><span className="hidden sm:inline">Specifications</span></>}</a>
-          {drawing && <a href="#drawings" className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '외형 치수' : 'Dimensions'}</a>}
-          {(drawing || hasDocuments) && <a href={hasDocuments ? '#product-documents' : '#downloads'} className="py-4 text-[#596361] hover:text-[#8c7200]">{isKo ? '다운로드' : <><span className="sm:hidden">Files</span><span className="hidden sm:inline">Downloads</span></>}</a>}
-        </div>
-      </nav>
 
       <section id="overview" className="site-band scroll-mt-36 lg:scroll-mt-40">
         <div className="container-custom grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">

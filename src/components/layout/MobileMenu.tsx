@@ -118,7 +118,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="border-t border-[#dce1de] p-5">
               <div className="mb-5 flex items-center justify-between">
                 <LanguageSwitcher />
-                <a href="tel:1555-3534" className="text-sm font-semibold text-[#202725]">1555-3534</a>
               </div>
               <Link href="/contact" onClick={onClose} className="btn-primary w-full">
                 {t('contact')}

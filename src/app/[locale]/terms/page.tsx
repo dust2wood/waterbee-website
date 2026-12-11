@@ -253,7 +253,6 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
                 [isKo ? '회사' : 'Company', isKo ? '주식회사 워터비' : 'Waterbee Co., Ltd.'],
                 [isKo ? '사업자등록번호' : 'Business registration no.', '291-87-02513'],
                 [isKo ? '주소' : 'Address', isKo ? '부산광역시 강서구 에코델타스마트로 39, 3동 2호' : '39, Ecodeltasmart-ro, Gangseo-gu, Busan, Building 3, Unit 2, Republic of Korea'],
-                [isKo ? '전화' : 'Phone', '1555-3534'],
                 [isKo ? '이메일' : 'Email', 'support@waterbee.co.kr'],
                 [isKo ? '시행일' : 'Effective date', isKo ? '2026. 7. 28.' : 'July 28, 2026'],
               ].map(([label, value]) => (
@@ -263,9 +262,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
                 >
                   <dt className="text-xs font-bold leading-6 text-[#596361]">{label}</dt>
                   <dd className="min-w-0 break-words leading-6 text-[#303936]">
-                    {label === (isKo ? '전화' : 'Phone') ? (
-                      <a className="font-semibold text-[#315d70] underline decoration-[#9fb4bd] underline-offset-4" href="tel:1555-3534">{value}</a>
-                    ) : label === (isKo ? '이메일' : 'Email') ? (
+                    {label === (isKo ? '이메일' : 'Email') ? (
                       <a className="font-semibold text-[#315d70] underline decoration-[#9fb4bd] underline-offset-4" href="mailto:support@waterbee.co.kr">{value}</a>
                     ) : (
                       value

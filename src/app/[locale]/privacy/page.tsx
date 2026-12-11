@@ -170,14 +170,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                       { label: '처리 업무', value: '홈페이지 제품·견적·기술지원 및 제휴 문의' },
                       { label: '법적 근거', value: '개인정보 보호법 제15조제1항제4호(정보주체가 요청한 문의 처리 및 계약 체결·이행)' },
                       { label: '처리 목적', value: '문의 접수, 상담 및 견적 제공, 기술지원, 처리 결과 회신' },
-                      { label: '처리 항목', value: '성명, 회사명, 이메일, 전화번호, 문의 유형, 문의 내용' },
+                      { label: '처리 항목', value: '성명, 회사명, 이메일, 문의 유형, 문의 내용' },
                       { label: '보유기간', value: '문의 처리 완료 후 1년' },
                     ]
                   : [
                       { label: 'Service', value: 'Product, quotation, technical support and partnership inquiries' },
                       { label: 'Legal basis', value: 'Article 15(1)(4) of the Korean Personal Information Protection Act (steps requested by the data subject and contract performance)' },
                       { label: 'Purpose', value: 'Receiving inquiries, consultation, quotations, technical support and responding with results' },
-                      { label: 'Data categories', value: 'Name, company, email, phone number, inquiry type and inquiry details' },
+                      { label: 'Data categories', value: 'Name, company, email, inquiry type and inquiry details' },
                       { label: 'Retention', value: 'One year after the inquiry is resolved' },
                     ]
               }
@@ -266,14 +266,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                     isKo
                       ? [
                           { label: '이전 국가·연락처', value: <><span>미국 · </span><a className={externalLinkClass} href="mailto:privacy@resend.com">privacy@resend.com</a></> },
-                          { label: '이전 항목', value: '성명, 회사명, 이메일, 전화번호, 문의 유형, 문의 내용 및 이메일 메타데이터' },
+                          { label: '이전 항목', value: '성명, 회사명, 이메일, 문의 유형, 문의 내용 및 이메일 메타데이터' },
                           { label: '목적', value: '홈페이지 문의 이메일 전송' },
                           { label: '시기·방법', value: '문의 제출 시 암호화된 네트워크를 통한 전송' },
                           { label: '보유기간', value: '서비스 계약 기간 동안 처리하며, 계정 종료 후 고객 데이터는 90일 이내 삭제' },
                         ]
                       : [
                           { label: 'Country / contact', value: <><span>United States · </span><a className={externalLinkClass} href="mailto:privacy@resend.com">privacy@resend.com</a></> },
-                          { label: 'Data transferred', value: 'Name, company, email, phone number, inquiry type, inquiry details and email metadata' },
+                          { label: 'Data transferred', value: 'Name, company, email, inquiry type, inquiry details and email metadata' },
                           { label: 'Purpose', value: 'Delivery of website inquiry emails' },
                           { label: 'Timing / method', value: 'Encrypted network transfer when an inquiry is submitted' },
                           { label: 'Retention', value: 'Processed during the service agreement; customer data is deleted within 90 days after account termination' },
@@ -285,8 +285,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
             <p className="text-xs leading-6 text-[#68716f]">
               {isKo
-                ? '국외 이전을 원하지 않는 경우 홈페이지 문의 폼 대신 전화(1555-3534)로 문의할 수 있습니다. 국외 이전을 거부하면 홈페이지 문의 폼 이용이 제한됩니다.'
-                : 'If you do not want your data transferred overseas, you may contact us by phone at 1555-3534 instead of using the web form. Refusing the transfer prevents use of the web inquiry form.'}
+                ? '국외 이전을 거부하면 홈페이지 문의 폼 이용이 제한됩니다. 개인정보 처리에 관한 문의는 아래 보호책임자 이메일로 접수합니다.'
+                : 'Refusing the transfer limits use of the web inquiry form. Questions about personal data handling may be sent to the privacy officer at the email address below.'}
             </p>
           </PolicySection>
 
@@ -310,8 +310,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             </p>
             <p>
               {isKo
-                ? '요청은 아래 개인정보 보호책임자에게 전화 또는 이메일로 접수할 수 있으며, 회사는 본인 또는 정당한 대리인 여부를 확인한 후 관계 법령에서 정한 절차에 따라 지체 없이 처리합니다.'
-                : 'Requests may be submitted to the privacy officer below by phone or email. The Company will verify the identity or authority of the requester and respond without undue delay as required by law.'}
+                ? '요청은 아래 개인정보 보호책임자에게 이메일로 접수할 수 있으며, 회사는 본인 또는 정당한 대리인 여부를 확인한 후 관계 법령에서 정한 절차에 따라 지체 없이 처리합니다.'
+                : 'Requests may be submitted to the privacy officer below by email. The Company will verify the identity or authority of the requester and respond without undue delay as required by law.'}
             </p>
           </PolicySection>
 
@@ -349,13 +349,11 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                 isKo
                   ? [
                       { label: '개인정보 보호책임자', value: '손호정' },
-                      { label: '전화', value: <a className={externalLinkClass} href="tel:1555-3534">1555-3534</a> },
                       { label: '이메일', value: <a className={externalLinkClass} href="mailto:support@waterbee.co.kr">support@waterbee.co.kr</a> },
                       { label: '주소', value: '부산광역시 강서구 에코델타스마트로 39, 3동 2호' },
                     ]
                   : [
                       { label: 'Privacy officer', value: 'Son Ho-jeong' },
-                      { label: 'Phone', value: <a className={externalLinkClass} href="tel:1555-3534">1555-3534</a> },
                       { label: 'Email', value: <a className={externalLinkClass} href="mailto:support@waterbee.co.kr">support@waterbee.co.kr</a> },
                       { label: 'Address', value: '39, Ecodeltasmart-ro, Gangseo-gu, Busan, Building 3, Unit 2, Republic of Korea' },
                     ]

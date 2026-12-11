@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Phone, Mail, MapPin, Clock, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
+import { Mail, MapPin, Clock, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '@/components/ui/SectionTitle'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { sendContactEmail } from '@/lib/sendEmail'
@@ -17,7 +17,6 @@ type FormData = {
   name: string
   company: string
   email: string
-  phone: string
   subject: string
   message: string
   consent: boolean
@@ -25,7 +24,7 @@ type FormData = {
 }
 
 const inputClass = clsx(
-  'w-full border border-[#bfc7c4] bg-white px-4 py-3 text-base text-[#202725] sm:text-sm',
+  'w-full rounded-md border border-[#bfc7c4] bg-white px-4 py-3 text-base text-[#202725]',
   'placeholder:text-[#9aa3a0]',
   'focus:outline-none focus:border-[#151a19] focus:ring-1 focus:ring-[#151a19]/10',
   'transition-colors duration-200',
@@ -47,7 +46,6 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
         name: z.string().trim().min(2, t('form.validation.name_min')).max(80),
         company: z.string().trim().min(1, t('form.validation.company_required')).max(160),
         email: z.string().trim().email(t('form.validation.email_invalid')).max(254),
-        phone: z.string().trim().min(9, t('form.validation.phone_required')).max(40),
         subject: z.enum(contactSubjects, { errorMap: () => ({ message: t('form.validation.subject_required') }) }),
         message: z.string().trim().min(10, t('form.validation.message_min')).max(5000),
         consent: z.boolean().refine(Boolean, isKo ? '개인정보 수집·이용 동의 필요' : 'Consent required'),
@@ -108,7 +106,7 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
       <div className="container-custom py-6 sm:py-8 lg:py-10">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10">
           {/* 문의 폼 */}
-          <div>
+          <div className="order-2 lg:order-1">
             <AnimatedSection>
               {deliveryReady ? <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" aria-busy={status === 'loading'}>
                 <div className="hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" {...register('website')} tabIndex={-1} autoComplete="off" /></div>
@@ -161,42 +159,27 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
                   </div>
                   <div>
                     <label className="mb-2 block text-xs font-semibold text-[#596361]">
-                      {t('form.phone')} <span className="text-red-400">*</span>
+                      {t('form.subject')} <span className="text-red-400">*</span>
                     </label>
-                    <input
-                      {...register('phone')}
-                      aria-label={t('form.phone')} type="tel" autoComplete="tel" maxLength={40} aria-invalid={!!errors.phone}
-                      placeholder={t('form.phone_placeholder')}
-                      className={clsx(inputClass, errors.phone && errorClass)}
-                    />
-                    {errors.phone && (
-                      <p className="mt-1 text-xs text-red-600">{errors.phone.message}</p>
+                    <select
+                      {...register('subject')}
+                      aria-label={t('form.subject')} aria-invalid={!!errors.subject}
+                      className={clsx(inputClass, errors.subject && errorClass)}
+                      defaultValue=""
+                    >
+                      <option value="" disabled>
+                        {t('form.subject_placeholder')}
+                      </option>
+                      <option value="product">{t('form.subjects.product')}</option>
+                      <option value="quote">{t('form.subjects.quote')}</option>
+                      <option value="technical">{t('form.subjects.technical')}</option>
+                      <option value="partnership">{t('form.subjects.partnership')}</option>
+                      <option value="other">{t('form.subjects.other')}</option>
+                    </select>
+                    {errors.subject && (
+                      <p className="mt-1 text-xs text-red-600">{errors.subject.message}</p>
                     )}
                   </div>
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-xs font-semibold text-[#596361]">
-                    {t('form.subject')} <span className="text-red-400">*</span>
-                  </label>
-                  <select
-                    {...register('subject')}
-                    aria-label={t('form.subject')} aria-invalid={!!errors.subject}
-                    className={clsx(inputClass, errors.subject && errorClass)}
-                    defaultValue=""
-                  >
-                    <option value="" disabled>
-                      {t('form.subject_placeholder')}
-                    </option>
-                    <option value="product">{t('form.subjects.product')}</option>
-                    <option value="quote">{t('form.subjects.quote')}</option>
-                    <option value="technical">{t('form.subjects.technical')}</option>
-                    <option value="partnership">{t('form.subjects.partnership')}</option>
-                    <option value="other">{t('form.subjects.other')}</option>
-                  </select>
-                  {errors.subject && (
-                    <p className="mt-1 text-xs text-red-600">{errors.subject.message}</p>
-                  )}
                 </div>
 
                 <div>
@@ -217,10 +200,10 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
 
                 {/* 상태 메시지 */}
                 <div className="border-t border-[#d7dcda] pt-4 text-sm leading-6 text-[#596361]">
-                  <p>{isKo ? '수집 항목: 성함·회사·이메일·연락처·문의 내용' : 'Collected: name, company, email, phone and inquiry'}</p>
+                  <p>{isKo ? '수집 항목: 성함·회사·이메일·문의 유형·문의 내용' : 'Collected: name, company, email, inquiry type and message'}</p>
                   <p>{isKo ? '목적: 문의 응대 및 견적 상담' : 'Purpose: inquiry handling and quotation support'}</p>
                   <p>{isKo ? '보유기간: 문의 처리 완료 후 1년' : 'Retention: one year after inquiry resolution'}</p>
-                  <p>{isKo ? '동의 거부 시 전화 상담 이용: 1555-3534' : 'Phone consultation without form consent: +82 1555-3534'}</p>
+                  <p>{isKo ? '동의하지 않으면 문의 폼을 이용할 수 없습니다.' : 'Consent is required to use this form.'}</p>
                   <label htmlFor="consent" className="mt-3 flex items-start gap-2">
                     <input id="consent" type="checkbox" {...register('consent')} className="mt-1 h-4 w-4 shrink-0 accent-[#151a19]" />
                     <span><Link href="/privacy" target="_blank" className="font-semibold underline underline-offset-4">{isKo ? '개인정보처리방침' : 'Privacy policy'}</Link>{isKo ? ' 확인 및 수집·이용 동의 (필수)' : ' reviewed; consent to collection and use (required)'}</span>
@@ -261,42 +244,28 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
                   <li>{isKo ? '설치 검토 · 도면 · 시스템 연동' : 'Installation review · drawings · system integration'}</li>
                   <li>{isKo ? '교정 · 점검 · 교체 부품' : 'Calibration · inspection · replacement parts'}</li>
                 </ul>
-                <a href="mailto:support@waterbee.co.kr" className="btn-primary mt-7"><Mail className="h-4 w-4" />{isKo ? '이메일로 문의' : 'Email us'}</a>
-                <p className="mt-4 text-sm text-[#68716f]"><a href="mailto:support@waterbee.co.kr" className="contact-email">support@waterbee.co.kr</a></p>
               </section>}
             </AnimatedSection>
           </div>
 
           {/* 연락처 정보 */}
-          <div>
+          <div className="order-1 lg:order-2">
             <AnimatedSection delay={0.2}>
               <div className="sticky top-28 border-t border-[#9fa8a5] pt-7">
-                <h3 className="mb-7 text-xl font-semibold text-[#202725]">{t('info.title')}</h3>
+                <h2 className="mb-4 text-xl font-semibold text-[#202725]">{isKo ? '이메일 문의' : 'Email inquiries'}</h2>
                 <div className="space-y-5">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#f5c400]">
-                      <Phone className="h-4 w-4 text-[#151a19]" />
-                    </div>
-                    <div>
-                      <div className="mb-0.5 text-xs text-[#7a8380]">{t('info.phone')}</div>
-                      <a href="tel:1555-3534" className="font-semibold text-[#202725] transition-colors hover:text-[#8c7200]">
-                        1555-3534
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#f5c400]">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#f7eec7]">
                       <Mail className="h-4 w-4 text-[#151a19]" />
                     </div>
                     <div>
-                      <div className="mb-0.5 text-xs text-[#7a8380]">{t('info.email')}</div>
-                      <a href="mailto:support@waterbee.co.kr" className="contact-email text-sm font-semibold text-[#202725] transition-colors hover:text-[#8c7200]">
+                      <a href="mailto:support@waterbee.co.kr" className="contact-email inline-flex min-h-8 items-center text-base font-semibold text-[#202725] underline decoration-[#a4aea9] underline-offset-4 hover:decoration-current">
                         support@waterbee.co.kr
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#f5c400]">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eef3f0]">
                       <MapPin className="h-4 w-4 text-[#151a19]" />
                     </div>
                     <div>
@@ -307,7 +276,7 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#f5c400]">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#eef3f0]">
                       <Clock className="h-4 w-4 text-[#151a19]" />
                     </div>
                     <div>
@@ -317,12 +286,6 @@ export default function ContactForm({ deliveryReady }: { deliveryReady: boolean 
                   </div>
                 </div>
 
-                {/* 구분선 */}
-                <div className="mt-7 border-t border-[#d2d7d4] pt-6">
-                  <p className="text-xs leading-relaxed text-[#68716f]">
-                    {t('info.emergency')}
-                  </p>
-                </div>
               </div>
             </AnimatedSection>
           </div>

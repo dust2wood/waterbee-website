@@ -111,6 +111,10 @@
     @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-[#8c7200];
   }
 
+  .link-label {
+    @apply underline decoration-[#8a9e94] underline-offset-4 transition-colors hover:decoration-current group-hover:decoration-current group-focus-visible:decoration-current;
+  }
+
   .contact-email {
     @apply whitespace-nowrap;
     word-break: normal;
@@ -122,11 +126,11 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-[#202825] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#38443f] sm:px-5;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#202825] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#38443f] sm:px-5;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-[#a9b2ad] px-4 py-2.5 text-sm font-semibold text-[#202825] transition-colors hover:border-[#202825] hover:bg-[#f6f8f6] sm:px-5;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#a9b2ad] px-4 py-2.5 text-sm font-semibold text-[#202825] transition-colors hover:border-[#202825] hover:bg-[#f6f8f6] sm:px-5;
   }
 
   .btn-outline {

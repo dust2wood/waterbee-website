@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import { useLocale } from 'next-intl'
-import { ArrowUpRight } from 'lucide-react'
 import { clsx } from 'clsx'
 import { Link } from '@/i18n/navigation'
 import type { Product } from '@/lib/products'
@@ -37,9 +36,9 @@ export default function ProductCard({ product, className }: { product: Product; 
   return (
     <Link
       href={`/products/${product.slug}`}
-      className={clsx('group grid min-w-0 grid-cols-[84px_minmax(0,1fr)] items-center gap-3 border-b border-[#dce1de] bg-white px-1 py-3 transition-colors hover:bg-[#f6f8f6] sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:border-r sm:p-0', className)}
+      className={clsx('group grid min-w-0 grid-cols-[84px_minmax(0,1fr)] items-center gap-3 border-b border-[#dce1de] py-3 sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:border-0 sm:py-0', className)}
     >
-      <div className="relative flex h-[104px] shrink-0 items-center justify-center overflow-hidden sm:mx-4 sm:mt-3 sm:h-[165px] lg:h-[184px]">
+      <div className={clsx('relative flex h-[104px] shrink-0 items-center justify-center overflow-hidden rounded-lg sm:h-[170px] lg:h-[196px]', isSeamlessRender ? 'bg-white' : 'bg-[#f2f5f3]')}>
         {isPhoto ? (
           <Image
             src={product.image}
@@ -65,24 +64,21 @@ export default function ProductCard({ product, className }: { product: Product; 
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col sm:p-4 lg:p-5">
+      <div className="flex min-w-0 flex-1 flex-col sm:pt-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
           <span className="text-xs font-bold uppercase text-[#695a1b]">{product.model}</span>
           <span className="hidden text-xs text-[#596361] sm:inline">{isKo ? product.category : product.categoryEn}</span>
         </div>
         <h3 className="mt-1 break-keep text-base font-semibold leading-5 text-[#171c1b] sm:text-lg sm:leading-6">
-          {isKo ? product.name : product.nameEn}
+          <span className="link-label">{isKo ? product.name : product.nameEn}</span>
         </h3>
         <p className="mb-2 mt-1 break-keep text-sm leading-5 text-[#505b57] sm:mb-3 sm:leading-6">
           {isKo ? product.shortDescription : product.shortDescriptionEn}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-2 border-t border-[#e0e4e2] pt-2.5">
-          <div className="grid gap-0.5 text-xs">
-            <span className="hidden text-[#596361] sm:inline">{isKo ? product.specs[0].label : product.specs[0].labelEn}</span>
-            <span className="break-keep font-medium text-[#303735]">{isKo ? product.specs[0].value : product.specs[0].valueEn}</span>
-          </div>
-          <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#596361] transition-colors group-hover:text-[#171c1b]" />
+        <div className="mt-auto grid gap-0.5 pt-0.5 text-xs">
+          <span className="hidden text-[#596361] sm:inline">{isKo ? product.specs[0].label : product.specs[0].labelEn}</span>
+          <span className="break-keep font-medium text-[#303735]">{isKo ? product.specs[0].value : product.specs[0].valueEn}</span>
         </div>
       </div>
     </Link>

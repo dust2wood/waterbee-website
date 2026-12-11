@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { getFeaturedProducts } from '@/lib/products'
 
@@ -28,21 +27,20 @@ export default async function ProductHighlight({ locale }: { locale: string }) {
           </div>
           <Link
             href="/products"
-            className="tech-link w-fit shrink-0"
+            className="tech-link link-label w-fit shrink-0"
           >
             {t('view_all')}
-            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="grid border-t border-[#c6ceca] sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
           {products.map((product) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="group grid min-w-0 grid-cols-[76px_minmax(0,1fr)_16px] items-center gap-3 border-b border-[#dce1de] px-1 py-1.5 transition-colors hover:bg-[#f6f8f6] sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:border-r sm:px-3 sm:py-2.5 sm:last:border-r-0 lg:px-4"
+              className="group grid min-w-0 grid-cols-[76px_minmax(0,1fr)] items-center gap-3 border-b border-[#dce1de] px-1 py-2 sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:border-0 sm:px-0 sm:py-2"
             >
-              <div className="relative flex h-[94px] shrink-0 items-center justify-center sm:h-[137px] lg:h-[157px]">
+              <div className="relative flex h-[88px] shrink-0 items-center justify-center sm:h-[137px] lg:h-[157px]">
                 <div className={`relative ${imageSizing[product.slug] ?? 'h-[78%] w-[78%]'}`}>
                   <Image
                     src={product.image}
@@ -54,24 +52,20 @@ export default async function ProductHighlight({ locale }: { locale: string }) {
                 </div>
               </div>
 
-              <div className="flex min-w-0 flex-1 flex-col sm:px-1 sm:pb-2">
+              <div className="flex min-w-0 flex-1 flex-col sm:pt-3">
                 <div className="text-xs font-bold uppercase text-[#695a1b]">{product.model}</div>
                 <h3 className="mt-0.5 break-keep text-base font-semibold leading-5 text-[#171c1b] sm:mt-1 sm:min-h-10">
-                  {isKo ? product.name : product.nameEn}
+                  <span className="link-label">{isKo ? product.name : product.nameEn}</span>
                 </h3>
-                <div className="mt-auto flex items-end justify-between gap-1 pt-1 sm:pt-2">
-                  <div>
-                    <div className="hidden text-xs text-[#596361] sm:block">
-                      {isKo ? product.specs[0].label : product.specs[0].labelEn}
-                    </div>
-                    <div className="break-keep text-xs leading-5 text-[#505b57] sm:mt-0.5">
-                      {isKo ? product.specs[0].value : product.specs[0].valueEn}
-                    </div>
+                <div className="mt-auto pt-1 sm:pt-2">
+                  <div className="hidden text-xs text-[#596361] sm:block">
+                    {isKo ? product.specs[0].label : product.specs[0].labelEn}
                   </div>
-                  <ArrowUpRight aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#596361] transition-colors group-hover:text-[#151a19] sm:block" />
+                  <div className="break-keep text-xs leading-5 text-[#505b57] sm:mt-0.5">
+                    {isKo ? product.specs[0].value : product.specs[0].valueEn}
+                  </div>
                 </div>
               </div>
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-[#596361] sm:hidden" />
             </Link>
           ))}
         </div>

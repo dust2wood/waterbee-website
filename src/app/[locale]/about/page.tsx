@@ -36,7 +36,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     [isKo ? '법인등록번호' : 'Corporate registration no.', siteIdentity.corporationNumber],
     [isKo ? '대표이사' : 'CEO', isKo ? siteIdentity.representativeKo : 'Hojung Son'],
     [isKo ? '주소' : 'Address', isKo ? siteIdentity.addressKo : siteIdentity.addressEn],
-    [isKo ? '대표전화' : 'Phone', siteIdentity.telephone],
     [isKo ? '기업 문의' : 'General inquiries', siteIdentity.generalEmail],
     [isKo ? '고객지원' : 'Customer support', siteIdentity.email],
   ]

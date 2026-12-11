@@ -6,9 +6,29 @@ export type CompanyNewsItem = {
   title: { ko: string; en: string }
   summary: { ko: string; en: string }
   url: string
+  related?: { ko: string; en: string; url: string }[]
 }
 
 export const companyNewsItems: CompanyNewsItem[] = [
+  {
+    id: 'vietnam-ninh-binh-pilot-2026',
+    date: '2026-12-07',
+    category: { ko: '해외 실증', en: 'Field validation' },
+    publisher: { ko: '임팩트스퀘어', en: 'Impact Square' },
+    title: {
+      ko: '베트남 닌빈 정수장 탁도계 실증 준비',
+      en: 'Waterbee prepares a turbidity pilot in Ninh Binh, Vietnam',
+    },
+    summary: {
+      ko: '현지 파트너와 실증 협력확인서 체결. 닌빈 지역 정수장에서 WBTU10으로 처리수 탁도를 연속 측정하고 기록하는 현장 검증 준비.',
+      en: 'Waterbee signed a pilot cooperation agreement with a local partner and is preparing to validate continuous turbidity measurement and logging with the WBTU10 at a water treatment plant in Ninh Binh.',
+    },
+    url: 'https://www.impactsquare.com/news-1/isq-acc-4-2',
+    related: [
+      { ko: '파이낸셜뉴스', en: 'Financial News', url: 'https://busan.fnnews.com/news/202612071047237982' },
+      { ko: '벤처스퀘어', en: 'VentureSquare', url: 'https://www.venturesquare.net/1134556/' },
+    ],
+  },
   {
     id: 'vietnam-suseuro-2026',
     date: '2026-07-03',

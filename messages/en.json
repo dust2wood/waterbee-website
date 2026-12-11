@@ -98,8 +98,7 @@
   "cta_banner": {
     "title": "Instrumentation for Your Process",
     "subtitle": "Technical consultation by measurement parameter, installation and control requirements",
-    "cta": "Request Technical Advice",
-    "phone": "Call"
+    "cta": "Email inquiry"
   },
   "products": {
     "badge": "Products",
@@ -139,8 +138,6 @@
       "company_placeholder": "Example Corp.",
       "email": "Email",
       "email_placeholder": "example@company.com",
-      "phone": "Phone",
-      "phone_placeholder": "+82-10-0000-0000",
       "subject": "Inquiry Type",
       "subject_placeholder": "Select inquiry type",
       "subjects": {
@@ -160,20 +157,17 @@
         "name_min": "Please enter your name (min. 2 characters)",
         "company_required": "Please enter your company name",
         "email_invalid": "Please enter a valid email address",
-        "phone_required": "Please enter your phone number",
         "subject_required": "Please select an inquiry type",
         "message_min": "Please enter at least 10 characters"
       }
     },
     "info": {
       "title": "Contact Information",
-      "phone": "Phone",
       "email": "Email",
       "address": "Address",
       "address_value": "39, Ecodeltasmart-ro, Gangseo-gu, Busan, 3-dong 2-ho",
       "hours": "Business Hours",
-      "hours_value": "Weekdays 09:00 ~ 18:00 (Closed on weekends & holidays)",
-      "emergency": "Urgent technical support: +82 1555-3534"
+      "hours_value": "Weekdays 09:00–18:00 KST (Closed on weekends and public holidays)"
     }
   },
   "footer": {

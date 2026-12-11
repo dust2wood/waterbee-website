@@ -9,6 +9,8 @@ import CompanyIdentitySection from '@/components/home/CompanyIdentitySection'
 import JsonLd from '@/components/seo/JsonLd'
 import { createPageMetadata } from '@/lib/seo'
 import { homePageJsonLd } from '@/lib/structuredData'
+import { Link } from '@/i18n/navigation'
+import { companyNewsItems, localizeCompanyNews } from '@/lib/companyNews'
 
 export async function generateMetadata({
   params,
@@ -38,6 +40,7 @@ export async function generateMetadata({
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
+  const latest = localizeCompanyNews(companyNewsItems[0], locale)
 
   return (
     <>
@@ -46,6 +49,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <ProductHighlight locale={locale} />
       <TechFeatures />
       <ApplicationsSection />
+      <section aria-label={locale === 'ko' ? '최근 소식' : 'Latest news'} className="site-band">
+        <div className="container-custom flex flex-col gap-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div>
+            <p className="text-sm font-semibold text-[#426554]">{locale === 'ko' ? '최근 소식' : 'Latest news'} <time className="ml-2 font-normal tabular-nums" dateTime={latest.date}>{latest.date.replaceAll('-', '.')}</time></p>
+            <h2 className="mt-1.5 break-keep text-xl font-bold leading-snug sm:text-[26px]"><Link href={'/news#' + latest.id} className="link-label">{latest.title}</Link></h2>
+          </div>
+          <Link href="/news" className="tech-link link-label shrink-0">{locale === 'ko' ? '소식 전체 보기' : 'All news'}</Link>
+        </div>
+      </section>
       <CompanyIdentitySection locale={locale} />
       <CtaBanner />
     </>

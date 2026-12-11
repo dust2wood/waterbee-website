@@ -55,7 +55,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedGroup(group)}
-              className={`min-h-11 rounded-sm border px-2.5 text-xs font-semibold transition-colors sm:px-3.5 sm:text-sm ${active ? 'border-[#263a32] bg-[#263a32] text-white' : 'border-[#dce1de] text-[#505b57] hover:border-[#6c8077] hover:bg-[#f6f8f6]'}`}
+              className={`min-h-11 rounded-md px-2.5 text-sm font-semibold transition-colors sm:px-3.5 ${active ? 'bg-[#e5eee8] text-[#1e392c] underline decoration-[#426554] underline-offset-4' : 'text-[#505b57] hover:bg-[#f0f4f1] hover:text-[#182721]'}`}
             >
               {label}
             </button>
@@ -71,7 +71,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
 
           return (
             <section key={group} id={group} className="scroll-mt-20 lg:scroll-mt-24">
-              <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4">
+              <div className="mb-3 sm:mb-4">
                 <div>
                   <h2 className="break-keep text-xl font-bold text-[#151a19] sm:text-2xl">
                     {isKo ? copy.ko : copy.en}
@@ -80,10 +80,9 @@ export default function ProductGrid({ products }: { products: Product[] }) {
                     {isKo ? copy.descriptionKo : copy.descriptionEn}
                   </p>
                 </div>
-                <div className="text-xs font-semibold tabular-nums text-[#596361]">{String(groupProducts.length).padStart(2, '0')}</div>
               </div>
 
-              <div className={`grid border-t border-[#c6ceca] sm:grid-cols-2 sm:border-l ${group === 'instrumentation' || group === 'smartfarm' || group === 'accessory' ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+              <div className={`grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-7 ${group === 'system' ? '' : 'lg:grid-cols-3'}`}>
                 {groupProducts.map((product) => (
                   <ProductCard key={product.slug} product={product} />
                 ))}

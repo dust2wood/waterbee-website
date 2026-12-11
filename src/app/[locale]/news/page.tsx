@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import { ArrowUpRight } from 'lucide-react'
 import JsonLd from '@/components/seo/JsonLd'
 import { companyNewsItems, localizeCompanyNews } from '@/lib/companyNews'
 import { createPageMetadata } from '@/lib/seo'
@@ -28,7 +27,9 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const isKo = locale === 'ko'
   const items = companyNewsItems.map((item) => localizeCompanyNews(item, locale))
-  const years = Array.from(new Set(items.map((item) => item.date.slice(0, 4))))
+  const newTab = isKo ? ' (새 탭)' : ' (opens in a new tab)'
+  const [lead, ...archive] = items
+  const years = Array.from(new Set(archive.map((item) => item.date.slice(0, 4))))
 
   return (
     <div className="min-h-screen bg-white pt-16 lg:pt-20">
@@ -58,10 +59,29 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <section className="scroll-mt-16 bg-[#edf3ef] py-7 sm:py-10 lg:scroll-mt-20" id={lead.id}>
+        <div className="container-custom grid gap-4 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-8">
+          <div className="min-w-0 text-sm font-semibold leading-6 text-[#3a594b]">
+            <p>{isKo ? '최근 소식' : 'Latest news'}</p>
+            <time className="tabular-nums" dateTime={lead.date}>{lead.date.replaceAll('-', '.')}</time>
+          </div>
+          <article className="min-w-0">
+            <h2 className="max-w-[34ch] break-keep text-[26px] font-bold leading-tight sm:text-[36px]">{lead.title}</h2>
+            <p className="mt-3 max-w-2xl break-keep text-base leading-7 text-[#3c5047]">{lead.summary}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4">
+              <span className="text-sm text-[#3c5047]">{isKo ? '보도 원문' : 'Sources'}</span>
+              <a href={lead.url} target="_blank" rel="noreferrer" className="tech-link link-label">{lead.publisher}<span className="sr-only">{newTab}</span></a>
+              {lead.related?.map((source) => (
+                <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="tech-link link-label">{isKo ? source.ko : source.en}<span className="sr-only">{newTab}</span></a>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
       <section className="site-band">
         <div className="container-custom">
           {years.map((year) => {
-            const yearItems = items.filter((item) => item.date.startsWith(year))
+            const yearItems = archive.filter((item) => item.date.startsWith(year))
 
             return (
               <div key={year} className="grid gap-2.5 py-5 first:pt-0 lg:grid-cols-[130px_minmax(0,1fr)] lg:gap-8">
@@ -73,18 +93,18 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group grid grid-cols-[minmax(0,1fr)_18px] gap-x-2 gap-y-2 border-b border-[#dce1de] py-3.5 transition-colors hover:bg-[#f6f8f6] sm:grid-cols-[132px_minmax(0,1fr)_20px] sm:gap-x-4 sm:px-2 sm:py-4"
+                      className="group grid gap-2 border-b border-[#dce1de] py-3.5 transition-colors hover:bg-[#f6f8f6] sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-x-4 sm:px-2 sm:py-4"
                     >
-                      <div className="col-span-2 flex flex-wrap items-baseline gap-x-2 text-xs leading-5 text-[#505b57] sm:col-span-1 sm:block">
+                      <div className="flex flex-wrap items-baseline gap-x-2 text-xs leading-5 text-[#505b57] sm:block">
                         <time dateTime={item.date}>{item.date.replaceAll('-', '.')}</time>
                         <div className="break-keep font-semibold text-[#695a1b]">{item.publisher}</div>
                         <div className="break-keep text-[#505b57]">{item.category}</div>
                       </div>
                       <div>
-                        <h3 className="break-keep text-base font-semibold leading-6 text-[#202725] sm:text-lg">{item.title}</h3>
+                        <h3 className="break-keep text-base font-semibold leading-6 text-[#202725] sm:text-lg"><span className="link-label">{item.title}</span></h3>
                         <p className="mt-1.5 break-keep text-sm leading-6 text-[#505b57]">{item.summary}</p>
                       </div>
-                      <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 text-[#505b57] transition-colors group-hover:text-[#151a19]" />
+                      <span className="sr-only">{newTab}</span>
                     </a>
                   ))}
                 </div>

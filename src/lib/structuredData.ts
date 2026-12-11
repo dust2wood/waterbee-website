@@ -69,7 +69,6 @@ export function organizationJsonLd(locale: string) {
       },
     ],
     email: siteIdentity.generalEmail,
-    telephone: siteIdentity.telephone,
     address: {
       '@type': 'PostalAddress',
       streetAddress: isKo ? '에코델타스마트로 39, 3동 2호(명지동)' : 'Building 3, Unit 2, 39 Eco Delta Smart-ro',
@@ -81,7 +80,6 @@ export function organizationJsonLd(locale: string) {
       {
         '@type': 'ContactPoint',
         contactType: 'sales',
-        telephone: siteIdentity.telephone,
         email: siteIdentity.generalEmail,
         areaServed: 'KR',
         availableLanguage: ['Korean', 'English'],
@@ -89,7 +87,6 @@ export function organizationJsonLd(locale: string) {
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
-        telephone: siteIdentity.telephone,
         email: siteIdentity.email,
         areaServed: 'KR',
         availableLanguage: ['Korean', 'English'],

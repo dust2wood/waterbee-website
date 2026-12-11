@@ -56,7 +56,6 @@ const content = `# Waterbee (주식회사 워터비)
 ## Contact
 
 - Address: ${siteIdentity.addressEn}
-- Phone: ${siteIdentity.telephone}
 - General inquiries: ${siteIdentity.generalEmail}
 - Customer support: ${siteIdentity.email}
 - [Product and technical inquiry](${SITE_URL}/ko/contact)

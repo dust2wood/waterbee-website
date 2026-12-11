@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
-import { Menu, Phone } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { clsx } from 'clsx'
 import Image from 'next/image'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -81,13 +81,6 @@ export default function Header() {
             {/* 우측 액션 */}
             <div className="hidden lg:flex items-center gap-4">
               <LanguageSwitcher />
-              <a
-                href="tel:1555-3534"
-                className="hidden items-center gap-1.5 text-sm text-[#56605e] transition-colors hover:text-[#151a19] xl:flex"
-              >
-                <Phone className="w-4 h-4" />
-                <span>1555-3534</span>
-              </a>
               <Link
                 href="/contact"
                 className="btn-primary"

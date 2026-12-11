@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight, Download, Search, X } from 'lucide-react'
+import { Download, Search, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { drawingBase, drawingFile, drawingFormats, drawingPreview, productDrawings } from '@/lib/productDrawings'
 
@@ -47,7 +47,7 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
               <Image src={drawingPreview(item.model, 1)} alt="" fill unoptimized sizes="(max-width: 639px) 84px, 130px" className="object-contain p-1.5" />
             </Link>
             <div className="min-w-0">
-              <Link href={`/products/${item.slug}#drawings`} className="inline-flex items-center gap-3 text-xl font-bold text-[#202725] hover:text-[#8c7200]">{item.model}<ArrowUpRight className="h-4 w-4" /></Link>
+              <Link href={`/products/${item.slug}#drawings`} className="link-label text-xl font-bold text-[#202725] hover:text-[#8c7200]">{item.model}</Link>
               <h3 className="mt-1 text-sm font-semibold text-[#596361]">{isKo ? item.name : item.nameEn}</h3>
               <p className="mt-1 break-keep text-sm leading-5 text-[#505b57]">{item.metrics.slice(0, 2).map((metric) => `${isKo ? metric.label : metric.labelEn} ${metric.value}`).join(' · ')}</p>
               {item.slug === 'wbsc10' && <p className="mt-1 text-xs leading-5 text-[#68716f]">{isKo ? '190 × 180 mm 본체형 · 깊이와 등각도는 REF' : '190 × 180 mm enclosure · depth and isometric view are REF'}</p>}
@@ -56,7 +56,7 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
             <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto">
               <div className="flex gap-2">
                 {drawingFormats.map((format) => (
-                  <a key={format} href={drawingFile(item.model, format)} download aria-label={`${item.model} ${format} ${isKo ? '다운로드' : 'download'}`} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 border border-[#aeb6b3] px-2 text-sm font-semibold text-[#202725] hover:bg-[#f1f3f1]"><Download className="h-3.5 w-3.5" />{format}</a>
+                  <a key={format} href={drawingFile(item.model, format)} download aria-label={`${item.model} ${format} ${isKo ? '다운로드' : 'download'}`} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#edf3ef] px-2 text-sm font-semibold text-[#264237] hover:bg-[#dfeae2]"><Download aria-hidden="true" className="h-3.5 w-3.5" />{format}</a>
                 ))}
               </div>
               <p className="mt-2 text-xs text-[#68716f]">{isKo ? 'PDF A4 가로 · CAD mm / 1:1' : 'PDF A4 landscape · CAD mm / 1:1'}</p>
@@ -67,7 +67,7 @@ export default function DownloadsClient({ isKo }: { isKo: boolean }) {
       </div>
       <div className="mt-5 grid gap-4 text-sm leading-6 text-[#505b57] lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-8">
         <p>{isKo ? '도면 기입 치수 기준 · 설치·제작 전 납품 형상과 배관 구성 확인 · REF: 참고치수' : 'Written drawing dimensions · Supplied configuration check before installation or fabrication · REF: reference dimension'}</p>
-        <div><p className="font-semibold text-[#202725]">{isKo ? '맞춤 구성 도면' : 'Configuration-specific drawings'}</p><Link href="/contact" className="inline-flex min-h-11 items-center gap-2 text-[#202725]">{isKo ? '도면 문의' : 'Request a drawing'}<ArrowUpRight className="h-4 w-4" /></Link></div>
+        <div><p className="font-semibold text-[#202725]">{isKo ? '맞춤 구성 도면' : 'Configuration-specific drawings'}</p><Link href="/contact" className="tech-link link-label">{isKo ? '도면 문의' : 'Request a drawing'}</Link></div>
       </div>
     </section>
   )

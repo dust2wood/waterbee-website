@@ -14,7 +14,7 @@ const { sendContactEmail } = require('../src/lib/sendEmail.ts')
 const originalFetch = global.fetch
 const env = { ...process.env }
 const valid = {
-  name: 'Website Test', company: 'Waterbee QA', email: 'qa@example.com', phone: '0000000000',
+  name: 'Website Test', company: 'Waterbee QA', email: 'qa@example.com',
   subject: 'technical', message: 'Automated unit test, no email transmission.',
   consent: true, website: '', requestId: '46717ee0-e191-4941-bfa5-7686b49b3c9b',
 }
@@ -34,6 +34,11 @@ afterEach(() => {
 
 test('valid bilingual inquiry and trimmed input', () => {
   assert.equal(contactSchema.parse({ ...valid, name: '  홍길동  ' }).name, '홍길동')
+})
+test('stale clients cannot include a phone number in the delivery payload', () => {
+  const parsed = contactSchema.parse({ ...valid, phone: '0000000000' })
+  assert.equal(parsed.phone, undefined)
+  assert.ok(!buildContactMessage(parsed).text.includes('0000000000'))
 })
 for (const [name, override] of [
   ['missing consent', { consent: false }], ['honeypot', { website: 'spam' }],

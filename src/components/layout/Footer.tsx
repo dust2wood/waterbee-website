@@ -49,7 +49,6 @@ export default function Footer() {
             <div>
               <div className="mb-2 text-xs font-bold uppercase text-[#f5c400]">{tNav('contact')}</div>
               <div className="space-y-1.5 text-sm leading-6 text-[#d1dad5]">
-                <a href="tel:1555-3534" className="block hover:text-white">1555-3534</a>
                 <a href="mailto:support@waterbee.co.kr" className="contact-email block hover:text-white">support@waterbee.co.kr</a>
                 <p>{t('address_value')}</p>
               </div>

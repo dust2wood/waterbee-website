@@ -98,8 +98,7 @@
   "cta_banner": {
     "title": "현장 조건에 맞춘 계측 구성",
     "subtitle": "측정 항목 · 설치 환경 · 제어 방식별 기술 상담",
-    "cta": "기술 상담 요청",
-    "phone": "전화 문의"
+    "cta": "이메일 문의"
   },
   "products": {
     "badge": "제품",
@@ -139,8 +138,6 @@
       "company_placeholder": "주식회사 예시",
       "email": "이메일",
       "email_placeholder": "example@company.com",
-      "phone": "연락처",
-      "phone_placeholder": "010-0000-0000",
       "subject": "문의 유형",
       "subject_placeholder": "문의 유형을 선택해주세요",
       "subjects": {
@@ -154,26 +151,23 @@
       "message_placeholder": "문의하실 내용을 자유롭게 입력해주세요.",
       "submit": "문의 보내기",
       "submitting": "전송 중...",
-      "success": "문의가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.",
+      "success": "문의가 접수되었습니다. 입력하신 이메일로 답변드립니다.",
       "error": "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
       "validation": {
         "name_min": "성함을 2자 이상 입력해주세요",
         "company_required": "회사명을 입력해주세요",
         "email_invalid": "올바른 이메일 주소를 입력해주세요",
-        "phone_required": "연락처를 입력해주세요",
         "subject_required": "문의 유형을 선택해주세요",
         "message_min": "문의 내용을 10자 이상 입력해주세요"
       }
     },
     "info": {
       "title": "연락처 정보",
-      "phone": "전화",
       "email": "이메일",
       "address": "주소",
       "address_value": "부산광역시 강서구 에코델타스마트로 39, 3동 2호",
       "hours": "운영 시간",
-      "hours_value": "평일 09:00 ~ 18:00 (주말·공휴일 휴무)",
-      "emergency": "긴급 기술 지원: 1555-3534"
+      "hours_value": "평일 09:00 ~ 18:00 (주말·공휴일 휴무)"
     }
   },
   "footer": {

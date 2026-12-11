@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 
 export default async function HeroSection() {
@@ -37,20 +37,19 @@ export default async function HeroSection() {
             {t.rich('subtitle', { unit: (text) => <span className="whitespace-nowrap">{text}</span> })}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-2.5">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6">
             <a
               href="#featured-products"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-[#f5c400] px-2.5 py-2 text-[13px] font-bold text-[#151a19] transition-colors hover:bg-[#ffda3c] focus-visible:outline-white sm:gap-2 sm:px-5 sm:text-sm"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-[#f5c400] px-3.5 py-2 text-sm font-bold text-[#151a19] transition-colors hover:bg-[#ffda3c] focus-visible:outline-white sm:gap-2 sm:px-5"
             >
               {t('cta_primary')}
               <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/70 bg-black/15 px-2.5 py-2 text-[13px] font-semibold text-white transition-colors hover:border-white hover:bg-black/30 focus-visible:outline-white sm:px-5 sm:text-sm"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-white/65 underline-offset-[5px] hover:decoration-white focus-visible:outline-white"
             >
               {t('cta_secondary')}
-              <ArrowRight className="hidden h-4 w-4 shrink-0 sm:block" aria-hidden="true" />
             </Link>
           </div>
         </div>
