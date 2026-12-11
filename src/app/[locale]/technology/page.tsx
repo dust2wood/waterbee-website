@@ -70,7 +70,7 @@ export default async function TechnologyPage({ params }: { params: Promise<{ loc
                   <div className="mt-2 border-t border-[#dce1de] pt-2">
                     <p className="text-xs font-semibold text-[#596361]">{isKo ? '교체 부품' : 'Replacement parts'}</p>
                     <ul className="flex flex-wrap gap-x-4">
-                      {parts.filter(part => part.slug.startsWith(`${item.slug}-`)).map(part => <li key={part.slug}><Link href={`/products/${part.slug}`} className="inline-flex min-h-11 items-center break-keep text-sm font-semibold text-[#345447] underline underline-offset-4">{isKo ? part.name : part.nameEn}</Link></li>)}
+                      {parts.filter(part => part.slug.startsWith(`${item.slug}-`)).map(part => <li key={part.slug}><Link href={`/products/${part.slug}`} className="tech-link link-label break-keep text-[#345447]">{isKo ? part.name : part.nameEn}</Link></li>)}
                     </ul>
                   </div>
                 </div>

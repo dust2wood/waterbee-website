@@ -47,7 +47,7 @@ export default async function HeroSection() {
             </a>
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-white/65 underline-offset-[5px] hover:decoration-white focus-visible:outline-white"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-white transition-colors hover:text-[#ffda3c] focus-visible:outline-white"
             >
               {t('cta_secondary')}
             </Link>

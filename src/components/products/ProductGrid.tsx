@@ -55,7 +55,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedGroup(group)}
-              className={`min-h-11 rounded-md px-2.5 text-sm font-semibold transition-colors sm:px-3.5 ${active ? 'bg-[#e5eee8] text-[#1e392c] underline decoration-[#426554] underline-offset-4' : 'text-[#505b57] hover:bg-[#f0f4f1] hover:text-[#182721]'}`}
+              className={`min-h-11 rounded-md px-2.5 text-sm font-semibold transition-colors sm:px-3.5 ${active ? 'bg-[#e5eee8] text-[#1e392c]' : 'text-[#505b57] hover:bg-[#f0f4f1] hover:text-[#182721]'}`}
             >
               {label}
             </button>

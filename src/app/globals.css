@@ -112,7 +112,7 @@
   }
 
   .link-label {
-    @apply underline decoration-[#8a9e94] underline-offset-4 transition-colors hover:decoration-current group-hover:decoration-current group-focus-visible:decoration-current;
+    @apply transition-colors hover:text-[#345447] group-hover:text-[#345447] group-focus-visible:text-[#345447];
   }
 
   .contact-email {
